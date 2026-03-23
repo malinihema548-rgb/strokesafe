@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>🌟 Digital Twin - StrokeSafe Innovation Lab</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { 
+            margin: 0; overflow: hidden; 
+            background: radial-gradient(circle at center, #0f0f23 0%, #000000 100%);
+            font-family: 'Segoe UI', sans-serif;
+        }
+        #digitalTwinContainer {
+            position: relative; width: 100vw; height: 100vh;
+        }
+        #threeCanvas {
+            width: 100%; height: 100%;
+        }
+        .ui-overlay {
+            position: absolute; top: 30px; left: 30px; z-index: 100;
+            background: rgba(0,0,0,0.8); backdrop-filter: blur(20px);
+            border-radius: 20px; padding: 25px; border: 1px solid #00d4ff;
+            max-width: 400px; color: white;
+        }
+        .risk-meter {
+            width: 100%; height: 20px; border-radius: 10px;
+            background: rgba(255,255,255,0.1); margin: 15px 0;
+            overflow: hidden; position: relative;
+        }
+        .risk-fill {
+            height: 100%; transition: all 1s ease; border-radius: 10px;
+        }
+        .critical { background: linear-gradient(90deg, #ff4444, #ff6666); }
+        .warning { background: linear-gradient(90deg, #ffaa00, #ffcc00); }
+        .good { background: linear-gradient(90deg, #00ff88, #00cc66); }
+        .future-timeline {
+            position: absolute; bottom: 30px; right: 30px;
+            background: rgba(0,0,0,0.8); border-radius: 15px;
+            padding: 20px; border: 1px solid #00d4ff; max-width: 300px;
+        }
+        .timeline-item {
+            display: flex; align-items: center; margin: 15px 0; padding: 10px;
+            border-radius: 10px; font-weight: bold;
+        }
+        .timeline-dot { width: 12px; height: 12px; border-radius: 50%; margin-right: 12px; }
+        .dot-critical { background: #ff4444; box-shadow: 0 0 10px #ff4444; }
+        .dot-high { background: #ff8800; box-shadow: 0 0 10px #ff8800; }
+        .dot-good { background: #00ff88; box-shadow: 0 0 10px #00ff88; }
+        .control-panel {
+            position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+            background: rgba(0,0,0,0.9); border-radius: 20px; padding: 20px;
+            border: 2px solid #00d4ff; text-align: center;
+        }
+        .slider { width: 200px; margin: 10px 0; }
+        button { 
+            background: linear-gradient(45deg, #00d4ff, #0099cc); 
+            border: none; color: white; padding: 12px 30px; 
+            border-radius: 25px; font-weight: bold; margin: 5px;
+            cursor: pointer; transition: all 0.3s ease;
+        }
+        button:hover { transform: scale(1.05); box-shadow: 0 10px 25px rgba(0,212,255,0.5); }
+    </style>
+</head>
+<body>
+    <div id="digitalTwinContainer">
+        <canvas id="threeCanvas"></canvas>
+        
+        <!-- UI OVERLAY -->
+        <div class="ui-overlay">
+            <h2 style="color: #00d4ff; margin-bottom: 20px;">
+                <i class="fas fa-robot me-2"></i>Your Digital Twin
+            </h2>
+            <div>
+                <div>Name: <span id="patientName">{{ current_user.username }}</span></div>
+                <div>Age: <span id="patientAge">32</span> years</div>
+                <div>Current Risk: <span id="currentRisk">76.8%</span></div>
+            </div>
+            <div class="risk-meter">
+                <div id="riskFill" class="risk-fill critical" style="width: 76.8%"></div>
+            </div>
+            <div style="font-size: 12px; opacity: 0.8;">
+                🚨 CRITICAL RISK - Immediate lifestyle changes needed
+            </div>
+        </div>
+
+        <!-- FUTURE TIMELINE -->
+        <div class="future-timeline">
+            <h5 style="color: #00d4ff; margin-bottom: 15px;">Future Predictions</h5>
+            <div class="timeline-item">
+                <div class="timeline-dot dot-critical"></div>
+                <div>2026: 76.8% <span style="color: #ff4444;">⚠️</span></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot dot-high"></div>
+                <div>2027: 58.2% <span style="color: #ff8800;">▼</span></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot dot-good"></div>
+                <div>2028: 32.1% <span style="color: #00ff88;">✅</span></div>
+            </div>
+        </div>
+
+        <!-- WHAT-IF SIMULATOR -->
+        <div class="control-panel">
+            <h5 style="color: #00d4ff; margin-bottom: 15px;">🔮 WHAT-IF SIMULATOR</h5>
+            <div>
+                <label>Exercise (hrs/wk): <span id="exerciseVal">2</span></label><br>
+                <input type="range" class="slider" id="exerciseSlider" min="0" max="10" value="2" step="0.5">
+            </div>
+            <div>
+                <label>Weight Loss (kg): <span id="weightVal">0</span></label><br>
+                <input type="range" class="slider" id="weightSlider" min="0" max="20" value="0" step="1">
+            </div>
+            <div>
+                <label>Stress Reduction: <span id="stressVal">30</span>%</label><br>
+                <input type="range" class="slider" id="stressSlider" min="0" max="100" value="30">
+            </div>
+            <button onclick="simulateFuture()">🚀 SIMULATE FUTURE</button>
+            <div id="newRisk" style="margin-top: 15px; font-size: 24px; font-weight: bold;"></div>
+        </div>
+    </div>
+
+    <script>
+        // 3D SCENE SETUP
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('threeCanvas'), antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setClearColor(0x0a0a1a);
+
+        // BRAIN GEOMETRY
+        const brainGeometry = new THREE.SphereGeometry(2, 32, 32);
+        const brainMaterial = new THREE.ShaderMaterial({
+            uniforms: {
+                time: { value: 0 },
+                riskLevel: { value: 0.768 }
+            },
+            vertexShader: `
+                varying vec2 vUv;
+                varying vec3 vNormal;
+                void main() {
+                    vUv = uv;
+                    vNormal = normalize(normalMatrix * normal);
+                    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+                }
+            `,
+            fragmentShader: `
+                uniform float time;
+                uniform float riskLevel;
+                varying vec2 vUv;
+                varying vec3 vNormal;
+                
+                void main() {
+                    vec3 color1 = vec3(1.0, 0.2, 0.2); // Red
+                    vec3 color2 = vec3(0.2, 1.0, 0.2); // Green
+                    float mixFactor = sin(time * 2.0) * 0.5 + 0.5;
+                    mixFactor = mix(riskLevel, mixFactor, 0.3);
+                    
+                    vec3 color = mix(color1, color2, mixFactor);
+                    float fresnel = pow(1.0 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 2.0);
+                    gl_FragColor = vec4(color * (0.8 + fresnel * 0.2), 0.9);
+                }
+            `,
+            transparent: true
+        });
+        const brain = new THREE.Mesh(brainGeometry, brainMaterial);
+        scene.add(brain);
+
+        // BLOOD VESSELS
+        const vesselGeometry = new THREE.TorusGeometry(0.3, 0.1, 8, 50);
+        const vessels = [];
+        for(let i = 0; i < 12; i++) {
+            const vessel = new THREE.Mesh(vesselGeometry, new THREE.MeshBasicMaterial({ 
+                color: new THREE.Color().setHSL(0, 0.8, 0.5 + Math.random() * 0.3),
+                transparent: true, opacity: 0.7 
+            }));
+            vessel.position.x = (Math.random() - 0.5) * 3;
+            vessel.position.y = (Math.random() - 0.5) * 3;
+            vessel.rotation.z = Math.random() * Math.PI;
+            scene.add(vessel);
+            vessels.push(vessel);
+        }
+
+        camera.position.z = 5;
+
+        // ANIMATION LOOP
+        function animate() {
+            requestAnimationFrame(animate);
+            brain.rotation.y += 0.005;
+            brain.material.uniforms.time.value += 0.016;
+            
+            vessels.forEach((vessel, i) => {
+                vessel.rotation.z += 0.01 + i * 0.002;
+                vessel.rotation.x += 0.003;
+            });
+            
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // SIMULATOR
+        let currentRisk = 76.8;
+        function updateRisk(percent) {
+            document.getElementById('currentRisk').textContent = percent.toFixed(1) + '%';
+            document.getElementById('riskFill').style.width = percent + '%';
+            document.getElementById('riskFill').className = 'risk-fill ' + 
+                (percent > 50 ? 'critical' : percent > 30 ? 'warning' : 'good');
+            brain.material.uniforms.riskLevel.value = percent / 100;
+        }
+
+        // SLIDER EVENTS
+        document.getElementById('exerciseSlider').oninput = function() {
+            document.getElementById('exerciseVal').textContent = this.value;
+        };
+        document.getElementById('weightSlider').oninput = function() {
+            document.getElementById('weightVal').textContent = this.value;
+        };
+        document.getElementById('stressSlider').oninput = function() {
+            document.getElementById('stressVal').textContent = this.value + '%';
+        };
+
+        function simulateFuture() {
+            const exercise = parseFloat(document.getElementById('exerciseSlider').value);
+            const weightLoss = parseFloat(document.getElementById('weightSlider').value);
+            const stressReduce = parseFloat(document.getElementById('stressSlider').value) / 100;
+            
+            // Simple risk reduction formula
+            let newRisk = currentRisk - (exercise * 2) - (weightLoss * 1.5) - (stressReduce * 20);
+            newRisk = Math.max(5, newRisk);
+            
+            document.getElementById('newRisk').innerHTML = 
+                `<span style="color: ${newRisk > 50 ? '#ff4444' : '#00ff88'}">NEW RISK: ${newRisk.toFixed(1)}%</span>`;
+            updateRisk(newRisk);
+        }
+
+        // RESIZE HANDLER
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // MOUSE INTERACTION
+        let mouseX = 0, mouseY = 0;
+        document.addEventListener('mousemove', (event) => {
+            mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+            mouseY = -(event.clientX / window.innerHeight) * 2 + 1;
+            brain.rotation.y = mouseX * 0.3;
+            brain.rotation.x = mouseY * 0.3;
+        });
+    </script>
+</body>
+</html>

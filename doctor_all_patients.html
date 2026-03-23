@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>👨‍⚕️ All Patients - StrokeSafe Doctor Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* AGGRESSIVE DARK THEME - NO BOOTSTRAP OVERRIDES */
+        * { 
+            font-family: 'Poppins', sans-serif !important;
+            color: #e8ecef !important;
+            background-color: transparent !important;
+        }
+        
+        html, body {
+            background: #0a0a0f !important;
+            color: #e8ecef !important;
+            min-height: 100vh !important;
+            padding: 30px !important;
+        }
+        
+        /* KILL ALL BOOTSTRAP LIGHT COLORS */
+        .container, .row, .col-lg-12 {
+            background: transparent !important;
+            color: #e8ecef !important;
+        }
+        
+        .doctor-card { 
+            background: #1a1a2e !important;
+            border: 1px solid #2d2d44 !important;
+            border-radius: 25px !important;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8) !important;
+            color: #e8ecef !important;
+            padding: 40px !important;
+            margin: 20px 0 !important;
+        }
+        
+        /* MAIN HEADINGS */
+        h1, .display-4 {
+            color: #f8f9fa !important;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8) !important;
+        }
+        
+        .lead {
+            color: #ced4da !important;
+            font-size: 1.3rem !important;
+        }
+        
+        /* CUSTOM DARK TABLE - NO BOOTSTRAP TABLE */
+        .custom-table {
+            width: 100% !important;
+            border-collapse: separate !important;
+            border-spacing: 0 !important;
+            background: #212134 !important;
+            border-radius: 20px !important;
+            overflow: hidden !important;
+            border: 1px solid #2d2d44 !important;
+            margin: 30px 0 !important;
+        }
+        
+        .custom-table thead th {
+            background: linear-gradient(135deg, #16162a, #1a1a2e) !important;
+            color: #f8f9fa !important;
+            padding: 20px !important;
+            text-align: left !important;
+            font-weight: 700 !important;
+            border: none !important;
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 10 !important;
+        }
+        
+        .custom-table tbody td {
+            padding: 20px !important;
+            border-bottom: 1px solid #2d2d44 !important;
+            color: #e8ecef !important;
+            vertical-align: middle !important;
+        }
+        
+        .custom-table tbody tr {
+            background: #1a1a2e !important;
+            transition: all 0.3s ease !important;
+        }
+        
+        .custom-table tbody tr:hover {
+            background: #2d2d44 !important;
+            transform: scale(1.01) !important;
+        }
+        
+        /* RISK ROW COLORS */
+        .risk-high {
+            border-left: 5px solid #dc3545 !important;
+            background: #2d1a1f !important;
+        }
+        .risk-medium {
+            border-left: 5px solid #ffc107 !important;
+            background: #2d261a !important;
+        }
+        .risk-low {
+            border-left: 5px solid #28a745 !important;
+            background: #1a2d20 !important;
+        }
+        
+        /* DARK BADGES */
+        .risk-badge {
+            padding: 8px 16px !important;
+            border-radius: 25px !important;
+            font-weight: 700 !important;
+            font-size: 0.9rem !important;
+            border: 1px solid rgba(255,255,255,0.2) !important;
+        }
+        .badge-high {
+            background: #dc3545 !important;
+            color: white !important;
+        }
+        .badge-medium {
+            background: #ffc107 !important;
+            color: #000 !important;
+        }
+        .badge-low {
+            background: #28a745 !important;
+            color: white !important;
+        }
+        
+        /* DARK BUTTON */
+        .back-btn {
+            background: #dc3545 !important;
+            border: 2px solid #dc3545 !important;
+            color: white !important;
+            padding: 15px 30px !important;
+            border-radius: 50px !important;
+            font-weight: 700 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 1px !important;
+            transition: all 0.3s ease !important;
+            text-decoration: none !important;
+            display: inline-block !important;
+        }
+        .back-btn:hover {
+            background: #bb2d3b !important;
+            border-color: #bb2d3b !important;
+            color: white !important;
+            transform: translateY(-3px) !important;
+            box-shadow: 0 10px 30px rgba(220,53,69,0.4) !important;
+        }
+        
+        /* TEXT OVERRIDES */
+        .text-muted-custom {
+            color: #6c757d !important;
+        }
+        
+        /* NO DATA */
+        .no-data {
+            color: #6c757d !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-12">
+                <div class="doctor-card">
+                    <div class="text-center mb-5">
+                        <h1 class="display-4 mb-4">👨‍⚕️ All Patients Dashboard</h1>
+                        <p class="lead">Monitor ALL patient stroke predictions (50 most recent)</p>
+                        <a href="/doctor-dashboard" class="back-btn">
+                            ← Back to Command Center
+                        </a>
+                    </div>
+                    
+                    {% if predictions %}
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Date</th>
+                                    <th>Age</th>
+                                    <th>BMI</th>
+                                    <th>Glucose</th>
+                                    <th>Risk Level</th>
+                                    <th>Risk %</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for pred in predictions %}
+                                <tr class="{% if pred[8] > 60 %}risk-high
+                                    {% elif pred[8] > 40 %}risk-medium
+                                    {% else %}risk-low{% endif %}">
+                                    <td><strong>{{ pred[1] }}</strong></td>
+                                    <td>{{ pred[10] or 'Recent' }}</td>
+                                    <td><strong>{{ pred[2] }}</strong></td>
+                                    <td>{{ "%.1f"|format(pred[3]) }}</td>
+                                    <td>{{ pred[4] }}</td>
+                                    <td><strong>{{ pred[9] }}</strong></td>
+                                    <td>
+                                        <span class="risk-badge badge-{% if pred[8] > 60 %}high
+                                            {% elif pred[8] > 40 %}medium
+                                            {% else %}low{% endif %}">
+                                            {{ pred[8] }}%
+                                        </span>
+                                    </td>
+                                    <td>
+                                        💉{{ 'Yes' if pred[5] else 'No' }} 
+                                        ❤️{{ 'Yes' if pred[6] else 'No' }} 
+                                        {{ pred[7] }}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="text-center mt-4">
+                        <p class="text-muted-custom">Showing 50 most recent predictions across all patients</p>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <h3 class="no-data">📈 No patient data yet</h3>
+                        <p class="no-data">Ask patients to make predictions first!</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🤖 AI Health Assistant - StrokeSafe</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            -webkit-font-smoothing: antialiased !important;
+            -moz-osx-font-smoothing: grayscale !important;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%) !important;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #e2e8f0 !important;
+        }
+        
+        .chat-container {
+            background: rgba(30, 41, 59, 0.95) !important;
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            border: 1px solid rgba(71, 85, 105, 0.6) !important;
+            height: 85vh;
+            max-width: 1000px;
+            margin: auto;
+            box-shadow: 0 25px 50px rgba(15, 23, 42, 0.8) !important;
+        }
+        
+        .chat-header {
+            background: rgba(51, 65, 85, 0.8) !important;
+            border-radius: 25px 25px 0 0;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+        }
+        
+        .chat-messages {
+            height: 60vh;
+            overflow-y: auto;
+            padding: 20px;
+            background: rgba(30, 41, 59, 0.6) !important;
+        }
+        
+        .message {
+            margin-bottom: 18px;
+            animation: slideIn 0.4s ease;
+        }
+        
+        .message.ai { text-align: right; }
+        .message.user { text-align: left; }
+        
+        .message-bubble {
+            max-width: 80%;
+            padding: 15px 22px;
+            border-radius: 22px;
+            position: relative;
+            word-wrap: break-word;
+            display: inline-block;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+        
+        .ai-bubble {
+            background: linear-gradient(135deg, #60a5fa, #3b82f6) !important;
+            color: white !important;
+            margin-left: auto;
+            border-bottom-right-radius: 8px;
+            box-shadow: 0 8px 25px rgba(96, 165, 250, 0.4) !important;
+        }
+        
+        .user-bubble {
+            background: rgba(51, 65, 85, 0.9) !important;
+            color: #e2e8f0 !important;
+            margin-right: auto;
+            border-bottom-left-radius: 8px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3) !important;
+            border: 1px solid rgba(71, 85, 105, 0.5);
+        }
+        
+        .quick-buttons {
+            padding: 15px 20px;
+            background: rgba(51, 65, 85, 0.7) !important;
+            border-radius: 0 0 25px 25px;
+            border-top: 1px solid rgba(71, 85, 105, 0.3);
+        }
+        
+        .btn-quick {
+            background: rgba(71, 85, 105, 0.6) !important;
+            border: 2px solid rgba(100, 116, 139, 0.8) !important;
+            color: #e2e8f0 !important;
+            border-radius: 25px;
+            padding: 10px 18px;
+            margin: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            flex: 1;
+            max-width: 140px;
+        }
+        
+        .btn-quick:hover {
+            background: rgba(100, 116, 139, 0.9) !important;
+            border-color: #60a5fa !important;
+            color: white !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(96, 165, 250, 0.3) !important;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .chat-messages::-webkit-scrollbar {
+            width: 8px;
+        }
+        .chat-messages::-webkit-scrollbar-track {
+            background: rgba(71, 85, 105, 0.3);
+            border-radius: 10px;
+        }
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, 0.7);
+            border-radius: 10px;
+        }
+        .chat-messages::-webkit-scrollbar-thumb:hover {
+            background: #60a5fa;
+        }
+    </style>
+</head>
+<body class="py-4">
+    <div class="container-fluid px-3">
+        <div class="row justify-content-center">
+            <div class="col-12">
+                <!-- Header with YOUR real risk -->
+                <div class="chat-header text-white">
+                    <div class="d-flex align-items-center justify-content-center">
+                        <i class="fas fa-robot fs-1 me-3 text-info"></i>
+                        <div>
+                            <h1 class="h3 mb-1 fw-bold">StrokeSafe AI Assistant</h1>
+                            <div class="h6">
+                                Your risk: 
+                                <span class="badge px-3 py-2 fs-6 {{ 'bg-danger' if risk_percent > 60 else 'bg-warning text-dark' if risk_percent > 40 else 'bg-success' }}">
+                                    {{ "%.1f"|format(risk_percent) }}%
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="/dashboard" class="btn btn-outline-light btn-lg px-4 mt-3">
+                        <i class="fas fa-arrow-left me-2"></i>Dashboard
+                    </a>
+                </div>
+
+                <!-- Chat Container -->
+                <div class="chat-container mx-auto mb-4">
+                    <!-- Chat Messages -->
+                    <div class="chat-messages" id="chatMessages">
+                        {% for msg in chat_history %}
+                            <div class="message {{ 'ai' if msg.role == 'ai' else 'user' }}">
+                                <div class="message-bubble {{ 'ai-bubble' if msg.role == 'ai' else 'user-bubble' }}">
+                                    {% if msg.role == 'ai' %}
+                                        <i class="fas fa-robot fs-6 me-2"></i>
+                                    {% else %}
+                                        <i class="fas fa-user fs-6 me-2"></i>
+                                    {% endif %}
+                                    {{ msg.message | replace('\n', '<br>') | safe }}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Quick Action Buttons -->
+                    <div class="quick-buttons px-3 py-2">
+                        <div class="d-flex flex-wrap gap-2 justify-content-center">
+                            <a href="/chatbot/symptoms" class="btn btn-quick">
+                                <i class="fas fa-exclamation-triangle me-1"></i>Symptoms
+                            </a>
+                            <a href="/chatbot/diet" class="btn btn-quick">
+                                <i class="fas fa-apple-alt me-1"></i>Diet
+                            </a>
+                            <a href="/chatbot/exercise" class="btn btn-quick">
+                                <i class="fas fa-dumbbell me-1"></i>Exercise
+                            </a>
+                            <a href="/chatbot/risk" class="btn btn-quick">
+                                <i class="fas fa-percentage me-1"></i>Risk
+                            </a>
+                            <a href="/chatbot/bp" class="btn btn-quick">
+                                <i class="fas fa-heartbeat me-1"></i>BP
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <div class="text-center mt-3">
+                    <div class="input-group" style="max-width: 600px; margin: auto;">
+                        <input type="text" class="form-control border-0 rounded-pill py-4 px-5 fs-5 shadow-lg" 
+                               id="userInput" placeholder="Ask about symptoms, diet, exercise..." 
+                               onkeypress="if(event.key=='Enter') window.location.href='/chatbot/'+this.value">
+                        <button class="btn btn-primary rounded-pill px-5 py-3 fs-5 shadow-lg ms-2" onclick="quickAsk()">
+                            <i class="fas fa-paper-plane"></i> Ask
+                        </button>
+                    </div>
+                    <small class="mt-2 d-block" style="color: #94a3b8 !important;">
+                        Try: "stroke symptoms" "diet plan" "exercise routine" "blood pressure"
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function quickAsk() {
+            const input = document.getElementById('userInput');
+            if (input.value.trim()) {
+                window.location.href = '/chatbot/' + encodeURIComponent(input.value.trim());
+            }
+        }
+
+        // Auto-scroll to bottom
+        window.onload = function() {
+            const messages = document.getElementById('chatMessages');
+            messages.scrollTop = messages.scrollHeight;
+        }
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

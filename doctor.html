@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🩺 Smart Doctor Connect - StrokeSafe AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --danger-gradient: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+            --success-gradient: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+            --warning-gradient: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--primary-gradient);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background Particles */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120,119,198,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,119,198,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120,219,255,0.3) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #f9ca24);
+            background-size: 300% 100%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .risk-meter {
+            width: 100%;
+            height: 20px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.2);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .risk-fill {
+            height: 100%;
+            transition: all 2s ease;
+            position: relative;
+            border-radius: 10px;
+        }
+
+        .risk-high { background: var(--danger-gradient); box-shadow: 0 0 20px rgba(255,107,107,0.6); }
+        .risk-moderate { background: var(--warning-gradient); box-shadow: 0 0 20px rgba(253,203,110,0.6); }
+        .risk-low { background: var(--success-gradient); box-shadow: 0 0 20px rgba(0,184,148,0.6); }
+
+        .doctor-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .doctor-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 35px 70px rgba(0,0,0,0.4);
+        }
+
+        .doctor-card:hover::before {
+            left: 100%;
+        }
+
+        .pulse-ring {
+            position: absolute;
+            border: 3px solid rgba(255,255,255,0.5);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+
+        .floating-icon {
+            animation: floatIcon 6s ease-in-out infinite;
+        }
+
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .urgency-badge {
+            font-size: 1.2rem;
+            font-weight: 700;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body class="py-5 position-relative">
+    <!-- Floating Medical Icons -->
+    <div class="floating-icon position-absolute" style="top: 10%; left: 5%; font-size: 3rem; opacity: 0.1;">
+        <i class="fas fa-heartbeat text-danger"></i>
+    </div>
+    <div class="floating-icon position-absolute" style="top: 70%; right: 5%; font-size: 2.5rem; opacity: 0.1; animation-delay: -2s;">
+        <i class="fas fa-stethoscope text-info"></i>
+    </div>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-11 col-xl-10">
+                <!-- AI Health Summary -->
+                <div class="glass-card p-5 mb-5 text-white text-center position-relative overflow-hidden">
+                    <div class="pulse-ring" style="top: 20px; right: 20px; width: 60px; height: 60px;"></div>
+                    <h1 class="display-3 fw-bold mb-4">
+                        <i class="fas fa-brain me-3"></i>AI Health Assessment
+                    </h1>
+                    
+                    <div class="row align-items-center g-4 mb-5">
+                        <div class="col-md-4">
+                            <div class="h2 mb-2">👤 {{ current_user.username }}</div>
+                            <div class="h4 text-white-50">Age: {{ age }} | BMI: {{ "%.1f"|format(bmi) }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="urgency-badge {{ 'bg-danger text-white' if risk_percent > 60 else 'bg-warning text-dark' if risk_percent > 40 else 'bg-success text-white' }}">
+                                {{ urgency }}
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="h1 mb-2">{{ risk_percent }}%</div>
+                            <div class="text-white-50">Stroke Risk Score</div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Risk Meter -->
+                    <div class="risk-meter mb-4 mx-auto">
+                        <div class="risk-fill {{ 'risk-high' if risk_percent > 60 else 'risk-moderate' if risk_percent > 40 else 'risk-low' }}" 
+                             style="width: {{ risk_percent }}%">
+                            <div class="position-absolute top-50 start-50 translate-middle text-white fw-bold small">
+                                {{ risk_percent }}%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lead">{{ risk_level }} - {{ doctor_msg }}</div>
+                </div>
+
+                <!-- Smart Doctor Connect Grid -->
+                <div class="glass-card p-5 mb-5">
+                    <h2 class="text-center mb-5 text-white display-5">
+                        <i class="fas fa-magic me-2 text-warning"></i>Smart Doctor Connect
+                    </h2>
+                    
+                    <div class="row g-4">
+                        <!-- EMERGENCY - Priority 1 -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="doctor-card text-center p-4 h-100 position-relative">
+                                <div class="position-absolute top-0 end-0 p-3">
+                                    <span class="badge bg-danger fs-6">Priority 1</span>
+                                </div>
+                                <i class="fas fa-ambulance fa-4x mb-3 text-danger"></i>
+                                <h3 class="mb-3 fw-bold">🚨 Emergency Line</h3>
+                                <p class="text-muted mb-4">Stroke symptoms? Call IMMEDIATELY!</p>
+                                <div class="mb-4">
+                                    <div class="h5 fw-bold text-dark mb-2">108</div>
+                                    <small class="text-muted">Tamil Nadu Emergency</small>
+                                </div>
+                                <a href="tel:108" class="btn btn-danger btn-lg w-100 py-3 fs-5 mb-2">
+                                    <i class="fas fa-phone me-2"></i>Call Emergency
+                                </a>
+                                <div class="text-xs text-muted">Response time: <strong>8 mins</strong></div>
+                            </div>
+                        </div>
+
+                        <!-- AI TELEMEDICINE -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="doctor-card text-center p-4 h-100 position-relative">
+                                <div class="position-absolute top-0 start-0 p-3">
+                                    <span class="badge bg-info fs-6"><i class="fas fa-robot"></i> AI-Powered</span>
+                                </div>
+                                <i class="fas fa-robot fa-4x mb-3 text-primary"></i>
+                                <h3 class="mb-3 fw-bold">🤖 AI Telemedicine</h3>
+                                <p class="text-muted mb-4">24/7 Video Consult + AI Analysis</p>
+                                <div class="mb-4">
+                                    <div class="h5 fw-bold text-dark mb-2">Dr. AI Assistant</div>
+                                    <small class="text-muted">Response: Instant</small>
+                                </div>
+                                <button onclick="startTelemed()" class="btn btn-primary btn-lg w-100 py-3 fs-5 mb-2">
+                                    <i class="fas fa-video me-2"></i>Start Video Call
+                                </button>
+                                <div class="text-xs text-muted">Powered by StrokeSafe AI</div>
+                            </div>
+                        </div>
+
+                        <!-- PERSONALIZED DOCTOR -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="doctor-card text-center p-4 h-100">
+                                <i class="fas fa-user-md fa-4x mb-3 text-success"></i>
+                                <h3 class="mb-3 fw-bold">👨‍⚕️ Your Doctor</h3>
+                                <p class="text-muted mb-4">Personalized stroke specialist</p>
+                                <div class="mb-4">
+                                    <div class="h5 fw-bold text-dark mb-2">Dr. Rajesh Kumar</div>
+                                    <small class="text-muted">Cardiologist • 15+ yrs exp</small>
+                                </div>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-6">
+                                        <a href="tel:+914412345678" class="btn btn-outline-success btn-lg w-100 py-2">
+                                            <i class="fas fa-phone"></i>
+                                        </a>
+                                    </div>
+                                    <div class="col-6">
+                                        <a href="https://wa.me/919876543210" class="btn btn-success btn-lg w-100 py-2">
+                                            <i class="fab fa-whatsapp"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="text-xs text-muted">📍 Chennai Stroke Clinic</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emergency Protocols -->
+                <div class="glass-card p-5 text-white">
+                    <h3 class="text-center mb-5"><i class="fas fa-exclamation-triangle text-warning me-2"></i>FAST Stroke Test</h3>
+                    <div class="row text-center g-4">
+                        <div class="col-md-3">
+                            <div class="h1 text-danger mb-3">F</div>
+                            <h5 class="fw-bold mb-2">Face Drooping</h5>
+                            <p class="small">Smile - is it uneven?</p>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="h1 text-warning mb-3">A</div>
+                            <h5 class="fw-bold mb-2">Arm Weakness</h5>
+                            <p class="small">Raise both arms</p>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="h1 text-info mb-3">S</div>
+                            <h5 class="fw-bold mb-2">Speech Difficulty</h5>
+                            <p class="small">Repeat a simple sentence</p>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="h1 text-danger mb-3">T</div>
+                            <h5 class="fw-bold mb-2">Time to Call</h5>
+                            <p class="small"><strong>108 NOW!</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="text-center mt-5">
+                    <div class="row g-3 justify-content-center">
+                        <div class="col-md-3">
+                            <a href="/predict" class="btn btn-outline-light btn-lg px-5 py-3 fs-5">
+                                <i class="fas fa-redo me-2"></i>Update Health
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="/history" class="btn btn-outline-light btn-lg px-5 py-3 fs-5">
+                                <i class="fas fa-history me-2"></i>View History
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <button onclick="emergencySOS()" class="btn btn-danger btn-lg px-5 py-3 fs-5">
+                                <i class="fas fa-siren me-2"></i>SOS Alert
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // AI Telemedicine Simulation
+        function startTelemed() {
+            const risk = {{ risk_percent }};
+            if (risk > 60) {
+                if (confirm('🚨 HIGH RISK DETECTED! Connect to emergency doctor?')) {
+                    window.open('tel:108', '_self');
+                }
+            } else {
+                alert('🤖 AI Doctor connecting...\n\n(This is a demo - real AI video call coming soon!)');
+                // Simulate AI analysis
+                setTimeout(() => {
+                    alert('✅ AI Analysis Complete!\nYour risk profile analyzed.\nRecommendation: Schedule video consult.');
+                }, 1500);
+            }
+        }
+
+        // Emergency SOS
+        function emergencySOS() {
+            const sosMsg = `🚨 STROKE EMERGENCY SOS!\nPatient: {{ current_user.username }}\nRisk: {{ risk_percent }}%\nLocation: Chennai\nCall 108 IMMEDIATELY!`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'StrokeSafe SOS',
+                    text: sosMsg,
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(sosMsg).then(() => {
+                    alert('🚨 SOS Alert copied! Share immediately!');
+                });
+            }
+        }
+
+        // Animate risk meter on load
+        window.addEventListener('load', () => {
+            const meter = document.querySelector('.risk-fill');
+            meter.style.width = '0%';
+            setTimeout(() => {
+                meter.style.width = '{{ risk_percent }}%';
+            }, 500);
+        });
+    </script>
+</body>
+</html>

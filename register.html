@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>📝 Register - StrokeSafe</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { 
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                      linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+        .register-container {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 400px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        h1 { 
+            font-size: 2.5em; 
+            margin-bottom: 10px; 
+            color: #4ecdc4;
+        }
+        .subtitle { 
+            margin-bottom: 30px; 
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: bold; 
+            color: #f0f0f0;
+        }
+        input {
+            width: 100%; 
+            padding: 15px; 
+            border: none; 
+            border-radius: 10px; 
+            background: rgba(255,255,255,0.9);
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: all 0.3s;
+        }
+        input:focus {
+            outline: none;
+            background: white;
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .register-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #4ecdc4, #44bdad);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(78,205,196,0.4);
+        }
+        .login-link {
+            color: #ff6b6b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .login-link:hover { color: #ff8e8e; }
+        .alert {
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        .alert-error { background: rgba(255,100,100,0.2); border: 1px solid #ff6b6b; color: #ff6b6b; }
+        .alert-success { background: rgba(100,200,100,0.2); border: 1px solid #4ecdc4; color: #4ecdc4; }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <h1><span style="color:#4ecdc4;">📝</span> Create Account</h1>
+        <div class="subtitle">Join StrokeSafe Today!</div>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'success' if category == 'success' else 'error' }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <form method="POST" action="/register">
+    <div class="form-group">
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Choose username" required>
+    </div>
+    <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Create password" required>
+    </div>
+    <button type="submit" class="register-btn">Create Account</button>
+</form>
+
+        
+        <p>Already have account? <a href="/login" class="login-link">Login Here</a></p>
+    </div>
+</body>
+</html>

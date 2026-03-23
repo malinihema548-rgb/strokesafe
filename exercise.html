@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>💪 Your Stroke Prevention Exercise Plan - StrokeSafe</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * { -webkit-font-smoothing: antialiased !important; }
+        body { 
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%) !important; 
+            min-height: 100vh; color: #e2e8f0 !important;
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+        }
+        .glass-card { 
+            background: rgba(30, 41, 59, 0.95) !important; 
+            backdrop-filter: blur(25px); border-radius: 25px; 
+            box-shadow: 0 25px 60px rgba(15, 23, 42, 0.8) !important; 
+            border: 1px solid rgba(71, 85, 105, 0.6) !important;
+        }
+        .exercise-item { 
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .exercise-item:hover { 
+            background: rgba(16,185,129,0.1) !important;
+            border-radius: 15px;
+            transform: translateX(10px);
+        }
+        .exercise-icon { 
+            font-size: 2.5rem !important; 
+            text-shadow: 0 2px 10px rgba(16,185,129,0.6); 
+        }
+        .nutrition-bar { height: 10px; background: rgba(71,85,105,0.5); border-radius: 5px; overflow: hidden; }
+        .nutrition-fill { height: 100%; transition: width 1s ease; border-radius: 5px; }
+        .modal-backdrop { background-color: rgba(0,0,0,0.85) !important; }
+        .workout-modal .modal-content { 
+            border-radius: 25px !important; border: none; 
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%) !important;
+            color: white !important;
+        }
+        .text-glow { text-shadow: 0 3px 15px rgba(139,92,246,0.6); }
+        h1, h2, h3 { color: #f8fafc !important; }
+        .lead { color: #cbd5e1 !important; font-size: 1.4rem !important; }
+        strong { color: #f1f5f9 !important; }
+        small { color: #94a3b8 !important; }
+        .step-number {
+            background: linear-gradient(45deg, #10b981, #059669);
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 20px rgba(16,185,129,0.5);
+            flex-shrink: 0;
+        }
+        .text-cyan { color: #06b6d4 !important; }
+        .profile-data {
+            min-height: 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            word-break: break-word;
+        }
+        /* FIXED SPACING FOR PROGRESS CARDS */
+        .progress-day {
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1.5rem 1rem;
+        }
+        .day-name {
+            font-size: 1.6rem !important;
+            font-weight: 700 !important;
+            line-height: 1.2 !important;
+            margin-bottom: 1.5rem !important;
+        }
+        .day-icon {
+            font-size: 4rem !important;
+            margin: 1.5rem 0 !important;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .day-badge {
+            font-size: 1.3rem !important;
+            padding: 0.75rem 1rem !important;
+            margin-top: 1rem !important;
+        }
+    </style>
+</head>
+<body class="py-5">
+    <div class="container">
+        <!-- HEADER -->
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <a href="/dashboard" class="btn btn-outline-light btn-lg mb-4 px-5" style="border: 2px solid #ef4444; color: #ef4444;">
+                    <i class="fas fa-arrow-left me-2"></i> Back to Dashboard
+                </a>
+                <h1 class="display-3 mb-4 text-glow">
+                    <i class="fas fa-dumbbell text-success me-4" style="font-size: 4rem;"></i>
+                    💪 Your Exercise Plan
+                </h1>
+                <p class="lead mb-0">Personalized for your {{ "%.1f"|format(risk) }}% stroke risk</p>
+            </div>
+        </div>
+
+        <!-- YOUR HEALTH DATA - FIXED OVERFLOW -->
+        <div class="row mb-5">
+            <div class="col-lg-10 mx-auto">
+                <div class="glass-card p-5 text-center">
+                    <h3 class="mb-5"><i class="fas fa-user-circle text-info me-3"></i>Your Health Profile</h3>
+                    <div class="row g-4">
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <div class="display-4 fw-bold text-cyan mb-2">{{ age }}</div>
+                            <small>Your Age</small>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <div class="display-4 fw-bold {% if bmi > 25 %}text-warning{% else %}text-success{% endif %} mb-2">
+                                {{ "%.1f"|format(bmi) }}
+                            </div>
+                            <small>BMI</small>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <span class="badge fs-3 px-4 py-3 fw-bold 
+                                {% if risk > 60 %}bg-danger
+                                {% elif risk > 40 %}bg-warning
+                                {% else %}bg-success{% endif %}">
+                                {{ "%.0f"|format(risk) }}% Risk
+                            </span>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <div class="profile-data display-6 fw-bold text-primary text-wrap px-3">{{ plan_type }}</div>
+                            <small class="mt-2">Plan Type</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FIXED WEEKLY PROGRESS - PROPER SPACING -->
+        <div class="row mb-5">
+            <div class="col-lg-10 mx-auto">
+                <div class="glass-card p-5">
+                    <h4 class="text-warning mb-5 text-glow"><i class="fas fa-calendar-check me-2"></i>Weekly Progress Tracker</h4>
+                    <div class="row g-4">
+                        <div class="col-lg-3 col-md-6">
+                            <div class="glass-card progress-day text-center">
+                                <div class="day-name text-primary">Monday</div>
+                                <div class="day-icon">
+                                    <i class="fas fa-walking text-success"></i>
+                                </div>
+                                <div class="badge bg-success day-badge">45 min</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="glass-card progress-day text-center">
+                                <div class="day-name text-primary">Wednesday</div>
+                                <div class="day-icon">
+                                    <i class="fas fa-dumbbell text-warning"></i>
+                                </div>
+                                <div class="badge bg-warning day-badge">30 min</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="glass-card progress-day text-center">
+                                <div class="day-name text-primary">Friday</div>
+                                <div class="day-icon">
+                                    <i class="fas fa-bicycle text-info"></i>
+                                </div>
+                                <div class="badge bg-info day-badge">60 min</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="glass-card progress-day text-center">
+                                <div class="day-name text-primary">Sunday</div>
+                                <div class="day-icon">
+                                    <i class="fas fa-spa text-danger"></i>
+                                </div>
+                                <div class="badge bg-danger day-badge">20 min</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DAILY WORKOUT SCHEDULE -->
+        <div class="row g-4 mb-5">
+            <div class="col-lg-3 col-md-6">
+                <div class="glass-card p-4 text-center">
+                    <i class="fas fa-sun fa-3x text-warning mb-3"></i>
+                    <h5>Monday<br><small>Cardio Day</small></h5>
+                    <div class="nutrition-bar mx-auto mb-2" style="width: 85%;"><div class="nutrition-fill bg-warning" style="width: 85%"></div></div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="glass-card p-4 text-center">
+                    <i class="fas fa-dumbbell fa-3x text-success mb-3"></i>
+                    <h5>Wednesday<br><small>Strength</small></h5>
+                    <div class="nutrition-bar mx-auto mb-2" style="width: 85%;"><div class="nutrition-fill bg-success" style="width: 90%"></div></div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="glass-card p-4 text-center">
+                    <i class="fas fa-bicycle fa-3x text-info mb-3"></i>
+                    <h5>Friday<br><small>Endurance</small></h5>
+                    <div class="nutrition-bar mx-auto mb-2" style="width: 85%;"><div class="nutrition-fill bg-info" style="width: 88%"></div></div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="glass-card p-4 text-center">
+                    <i class="fas fa-spa fa-3x text-danger mb-3"></i>
+                    <h5>Sunday<br><small>Recovery</small></h5>
+                    <div class="nutrition-bar mx-auto mb-2" style="width: 85%;"><div class="nutrition-fill bg-danger" style="width: 92%"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN WORKOUT PLAN -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="glass-card p-5">
+                    <h3 class="mb-5 text-success text-glow"><i class="fas fa-clipboard-list-check me-3"></i>{{ plan_type }}</h3>
+                    <div class="mb-5 fs-5">
+                        <i class="fas fa-clock me-2 text-info fa-2x"></i>
+                        <strong>{{ duration }} • 5 Days/Week • Stroke Prevention Certified</strong>
+                    </div>
+                    
+                    <!-- EXERCISES LIST - CLICK EXERCISE NAMES ONLY -->
+                    <div class="row g-4">
+                        {% for exercise in exercises %}
+                        <div class="col-lg-6 col-md-12">
+                            <div class="p-4 border rounded glass-card exercise-item" onclick="showWorkout('{{ loop.index }}')">
+                                <div class="d-flex align-items-center">
+                                    <i class="exercise-icon {% if 'run' in exercise.lower() or 'jog' in exercise.lower() %}fas fa-running text-info
+                                        {% elif 'strength' in exercise.lower() or 'squat' in exercise.lower() %}fas fa-dumbbell text-warning
+                                        {% elif 'walk' in exercise.lower() %}fas fa-walking text-success
+                                        {% elif 'yoga' in exercise.lower() %}fas fa-spa text-danger
+                                        {% else %}fas fa-heartbeat text-primary{% endif %} me-4"></i>
+                                    <div class="flex-grow-1">
+                                        <h5 class="mb-2 cursor-pointer">{{ exercise }}</h5>
+                                        <div class="nutrition-bar mb-2" style="width: 70%;">
+                                            <div class="nutrition-fill bg-success" style="width: 90%;"></div>
+                                        </div>
+                                        <small class="text-info"><i class="fas fa-mouse-pointer me-1"></i>Click name for instructions</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BENEFITS GRID -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="glass-card p-5 text-center">
+                    <h2 class="display-5 mb-5 text-glow text-danger">
+                        <i class="fas fa-heartbeat me-3"></i>Why Exercise Works
+                    </h2>
+                    <div class="row g-4">
+                        <div class="col-lg-3 col-md-6">
+                            <i class="fas fa-percentage fa-4x text-success mb-4"></i>
+                            <h4 class="text-success">↓ 35% Stroke Risk</h4>
+                            <p class="lead">Regular exercise dramatically lowers stroke probability</p>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <i class="fas fa-tint fa-4x text-primary mb-4"></i>
+                            <h4 class="text-primary">↓ Blood Pressure</h4>
+                            <p class="lead">Improves vascular health & circulation</p>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <i class="fas fa-weight-hanging fa-4x text-warning mb-4"></i>
+                            <h4 class="text-warning">Healthy Weight</h4>
+                            <p class="lead">Maintains optimal BMI for heart health</p>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <i class="fas fa-brain fa-4x text-info mb-4"></i>
+                            <h4 class="text-info">Brain Protection</h4>
+                            <p class="lead">Boosts cognitive function & neuroplasticity</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA BUTTONS -->
+        <div class="row">
+            <div class="col-12 text-center">
+                <a href="/predict" class="btn btn-success btn-lg px-6 py-3 me-4 fs-4" style="background: linear-gradient(45deg, #10b981, #059669);">
+                    <i class="fas fa-sync-alt me-2"></i>Update Health Data
+                </a>
+                <a href="/dashboard" class="btn btn-outline-light btn-lg px-6 py-3 fs-4">
+                    <i class="fas fa-home me-2"></i>Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT REMAINS SAME -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    function showWorkout(index) {
+        const workouts = [
+            {
+                title: 'Running Workout',
+                steps: [
+                    'Warm-up walk 5 mins (3.0 km/h)',
+                    'Run 2 mins (7.0 km/h) → Walk 1 min → Repeat 8x',
+                    'Cool down walk 5 mins (3.5 km/h)',
+                    'Total: 35 mins • Calories: 400',
+                    'Heart rate: 70-85% max'
+                ]
+            },
+            {
+                title: 'Strength Training',
+                steps: [
+                    '10 Push-ups → 15 Squats → 20 Mountain climbers',
+                    '30 sec rest → Repeat circuit 4x',
+                    'Plank hold 45 sec between rounds',
+                    'Total: 25 mins • Strength focus',
+                    'No equipment needed'
+                ]
+            },
+            {
+                title: 'HIIT Session',
+                steps: [
+                    '30 sec burpees → 30 sec rest → Repeat 8x',
+                    'Jump squats 20 reps → Mountain climbers 30 sec',
+                    'Rest 1 min → Repeat full circuit 3x',
+                    'Total: 20 mins • High intensity',
+                    'Maximum fat burn'
+                ]
+            },
+            {
+                title: 'Yoga Recovery',
+                steps: [
+                    'Child\'s pose → Cat-cow 10x',
+                    'Seated forward fold → Spinal twist 5x/side',
+                    'Legs up wall 5 mins',
+                    'Savasana breathing 5 mins',
+                    'Focus on deep belly breathing'
+                ]
+            }
+        ];
+        
+        const workout = workouts[index - 1] || workouts[0];
+        
+        const modalHTML = `
+            <div class="modal fade workout-modal" id="workoutModal" tabindex="-1">
+                <div class="modal-dialog modal-xl">
+                    <div class="modal-content">
+                        <div class="modal-header border-0">
+                            <h4 class="modal-title text-glow"><i class="fas fa-dumbbell me-2 text-success"></i>${workout.title}</h4>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body p-5">
+                            <div class="row">
+                                <div class="col-lg-8">
+                                    <div class="nutrition-bar mb-4" style="width:100%;"><div class="nutrition-fill bg-success" style="width:95%"></div></div>
+                                    <div class="row g-4">
+                                        ${workout.steps.map((step, i) => `
+                                            <div class="col-12">
+                                                <div class="d-flex align-items-start">
+                                                    <div class="step-number me-4">${i + 1}</div>
+                                                    <div class="flex-grow-1 fs-5">${step}</div>
+                                                </div>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 text-center">
+                                    <i class="fas fa-fire exercise-icon mb-4"></i>
+                                    <h5 class="text-success mb-3">Duration: 45 mins</h5>
+                                    <h5 class="text-primary mb-3">Calories: 350-450</h5>
+                                    <div class="badge bg-success w-100 py-3 fs-6 mb-2">STROKE PREVENTION</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        
+        document.body.insertAdjacentHTML('beforeend', modalHTML);
+        const modalEl = document.getElementById('workoutModal');
+        const bsModal = new bootstrap.Modal(modalEl);
+        bsModal.show();
+        
+        modalEl.addEventListener('hidden.bs.modal', () => modalEl.remove());
+    }
+    </script>
+</body>
+</html>

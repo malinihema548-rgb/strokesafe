@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🎯 Role Selection - StrokeSafe</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .role-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 25px;
+            padding: 3rem 2rem;
+            text-align: center;
+            color: white;
+            transition: all 0.4s;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .role-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        }
+        .role-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+        }
+        .role-title {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="text-center mb-5">
+                    <h1 class="display-4 text-white mb-4">👥 Choose Your Role</h1>
+                    <p class="lead text-white-50 mb-0">Select the appropriate access for your account</p>
+                </div>
+                
+                <div class="row g-5">
+                    <!-- PATIENT -->
+                    <div class="col-md-6">
+                        <a href="/dashboard" class="text-decoration-none">
+                            <div class="role-card">
+                                <div class="role-icon" style="color: #ff6b6b;">👤</div>
+                                <h2 class="role-title">Patient</h2>
+                                <p class="lead mb-4">Get personalized stroke risk predictions, health tracking, diet plans, and emergency alerts</p>
+                                <div class="mt-auto">
+                                    <i class="fas fa-heartbeat me-2"></i>
+                                    <span class="fs-5">AI Predictions • Health Dashboard</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <!-- DOCTOR -->
+                    <div class="col-md-6">
+                        <a href="/doctor-dashboard" class="text-decoration-none">
+                            <div class="role-card">
+                                <div class="role-icon" style="color: #4ecdc4;">👨‍⚕️</div>
+                                <h2 class="role-title">Doctor</h2>
+                                <p class="lead mb-4">Monitor patients, view analytics, manage emergencies, and access professional tools</p>
+                                <div class="mt-auto">
+                                    <i class="fas fa-stethoscope me-2"></i>
+                                    <span class="fs-5">Patient Management • Analytics</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-5">
+                    <a href="/login" class="btn btn-outline-light btn-lg px-5">
+                        <i class="fas fa-arrow-left me-2"></i> Back to Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

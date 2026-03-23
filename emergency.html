@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🚨 EMERGENCY ALERT - StrokeSafe</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: linear-gradient(-45deg, #0f172a, #1e293b, #334155, #475569);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            font-family: 'Orbitron', monospace;
+            overflow-x: hidden;
+            color: #e2e8f0 !important;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .siren { 
+            position: fixed; 
+            top: 20px; 
+            right: 20px; 
+            animation: sirenRotate 2s linear infinite; 
+            z-index: 9999;
+            filter: drop-shadow(0 0 20px #ef4444);
+        }
+        @keyframes sirenRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .glass-card {
+            background: rgba(30, 41, 59, 0.98) !important;
+            backdrop-filter: blur(30px);
+            border: 2px solid rgba(71, 85, 105, 0.6);
+            border-radius: 30px;
+            box-shadow: 0 30px 60px rgba(15, 23, 42, 0.8);
+            position: relative;
+            overflow: hidden;
+            color: #e2e8f0 !important;
+        }
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            animation: shine 3s infinite;
+            z-index: 1;
+        }
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .emergency-btn {
+            font-size: 1.8rem;
+            height: 140px;
+            border-radius: 25px;
+            font-weight: 900;
+            font-family: 'Orbitron', monospace;
+            border: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        .emergency-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        .emergency-btn:hover::before { left: 100%; }
+        .emergency-btn:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 30px 60px rgba(239, 68, 68, 0.6);
+        }
+        .emergency-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .pulse-red {
+            animation: pulseRed 1.5s infinite;
+            box-shadow: 0 0 0 0 rgba(239,68,68,0.7);
+        }
+        @keyframes pulseRed {
+            0% { box-shadow: 0 0 0 0 rgba(239,68,68,0.7); }
+            70% { box-shadow: 0 0 0 30px rgba(239,68,68,0); }
+            100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
+        }
+        
+        .scan-line {
+            position: absolute;
+            top: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #10b981, transparent);
+            animation: scan 2s linear infinite;
+        }
+        @keyframes scan {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .countdown {
+            font-family: 'Orbitron', monospace;
+            font-size: 4rem;
+            font-weight: 900;
+            text-shadow: 0 0 20px rgba(239,68,68,0.8);
+        }
+        .radar {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300px;
+            height: 300px;
+            border: 3px solid transparent;
+            border-top-color: #10b981;
+            border-radius: 50%;
+            animation: radarSpin 2s linear infinite;
+            transform: translate(-50%, -50%);
+        }
+        @keyframes radarSpin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* DARK THEME COLORS */
+        .text-danger { color: #ef4444 !important; }
+        .text-warning { color: #f59e0b !important; }
+        .text-success { color: #10b981 !important; }
+        .btn-danger { 
+            background: linear-gradient(45deg, #ef4444, #dc2626) !important;
+            border: none !important;
+            color: white !important;
+        }
+        .btn-success { 
+            background: linear-gradient(45deg, #10b981, #059669) !important;
+            border: none !important;
+            color: white !important;
+        }
+        .btn-warning { 
+            background: linear-gradient(45deg, #f59e0b, #d97706) !important;
+            border: none !important;
+            color: #1e293b !important;
+        }
+        .alert-danger {
+            background: rgba(239,68,68,0.2) !important;
+            border: 1px solid rgba(239,68,68,0.3) !important;
+            color: #ef4444 !important;
+        }
+        .alert-success {
+            background: rgba(16,185,129,0.2) !important;
+            border: 1px solid rgba(16,185,129,0.3) !important;
+            color: #10b981 !important;
+        }
+        h1, h3, h4, .display-1, .display-4, .display-6 {
+            color: #f1f5f9 !important;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5) !important;
+        }
+        .lead, p {
+            color: #cbd5e1 !important;
+        }
+        small {
+            color: #94a3b8 !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- SIREN -->
+    <div class="siren">
+        <i class="fas fa-siren fa-3x text-danger"></i>
+    </div>
+
+    <div class="container py-5 position-relative">
+        <!-- RADAR -->
+        <div class="radar"></div>
+
+        <!-- MAIN HEADER -->
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <a href="/dashboard" class="btn btn-outline-light btn-lg mb-4 px-5 fs-5">
+                    <i class="fas fa-arrow-left me-2"></i> Back to Dashboard
+                </a>
+                <h1 class="display-2 mb-4 pulse-red fw-black" style="text-shadow: 0 0 30px rgba(239,68,68,0.8);">
+                    🚨 STROKE EMERGENCY 🚨
+                </h1>
+                <div class="display-6 text-white mb-0" style="font-weight: 700; color: #cbd5e1 !important;">
+                    FAST TEST - INTERACTIVE
+                </div>
+            </div>
+        </div>
+
+        <!-- FAST TEST CARDS -->
+        <div class="row g-4 mb-5">
+            <div class="col-lg-3 col-md-6">
+                <div class="glass-card p-4 position-relative">
+                    <div class="scan-line"></div>
+                    <div class="text-center">
+                        <div class="display-1 mb-3 text-danger">F</div>
+                        <h4 class="mb-4">FACE</h4>
+                        <p class="small mb-4">Smile test</p>
+                        <button class="btn btn-success w-100 mb-2" onclick="fastTest('F', true)">✅ PASS</button>
+                        <button class="btn btn-danger w-100" onclick="fastTest('F', false)">❌ FAIL</button>
+                        <div id="f-result" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="glass-card p-4 position-relative">
+                    <div class="scan-line"></div>
+                    <div class="text-center">
+                        <div class="display-1 mb-3 text-danger">A</div>
+                        <h4 class="mb-4">ARMS</h4>
+                        <p class="small mb-4">Arms up</p>
+                        <button class="btn btn-success w-100 mb-2" onclick="fastTest('A', true)">✅ PASS</button>
+                        <button class="btn btn-danger w-100" onclick="fastTest('A', false)">❌ FAIL</button>
+                        <div id="a-result" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="glass-card p-4 position-relative">
+                    <div class="scan-line"></div>
+                    <div class="text-center">
+                        <div class="display-1 mb-3 text-danger">S</div>
+                        <h4 class="mb-4">SPEECH</h4>
+                        <p class="small mb-4">Repeat sentence</p>
+                        <button class="btn btn-success w-100 mb-2" onclick="fastTest('S', true)">✅ PASS</button>
+                        <button class="btn btn-danger w-100" onclick="fastTest('S', false)">❌ FAIL</button>
+                        <div id="s-result" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="glass-card p-4 position-relative">
+                    <div class="scan-line"></div>
+                    <div class="text-center">
+                        <div class="display-1 mb-3 text-warning">T</div>
+                        <h4 class="mb-4">TIME</h4>
+                        <p class="small mb-4">Call 108 NOW!</p>
+                        <a href="tel:+91108" class="btn btn-danger w-100 fs-6">
+                            <i class="fas fa-phone me-2"></i>108
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STATUS DISPLAY -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="glass-card p-5 text-center">
+                    <h3 id="status-title" class="mb-4">
+                        <i class="fas fa-shield-alt me-2 text-success"></i>Status: Ready
+                    </h3>
+                    <div id="failed-tests" class="display-4 fw-bold text-success mb-4">0/3 FAILURES</div>
+                    <div id="status-message" class="lead">Complete FAST test above</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MEGA EMERGENCY BUTTONS -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-6">
+                <a href="tel:+91108" class="btn btn-danger emergency-btn w-100 pulse-red d-flex align-items-center justify-content-center position-relative">
+                    <i class="fas fa-phone-volume fa-3x me-4 text-white"></i>
+                    <div>
+                        <div class="fs-2 mb-1">CALL 108</div>
+                        <div class="fs-5 opacity-75">Emergency Services</div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-6">
+                <button id="stroke-alert" onclick="finalAlert()" class="btn btn-warning emergency-btn w-100 pulse-red d-flex align-items-center justify-content-center position-relative">
+                    <i class="fas fa-exclamation-triangle fa-3x me-4 text-dark"></i>
+                    <div>
+                        <div class="fs-2 mb-1 text-dark fw-black">STROKE ALERT!</div>
+                        <div class="fs-5 opacity-75 text-dark">Confirm & Call</div>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- GOLDEN HOUR COUNTDOWN -->
+        <div class="row">
+            <div class="col-12">
+                <div class="glass-card p-5 text-center">
+                    <h4 class="text-warning mb-4">
+                        <i class="fas fa-clock me-2"></i>GOLDEN HOUR COUNTDOWN
+                    </h4>
+                    <div id="countdown" class="countdown text-danger mb-3">60:00</div>
+                    <div class="lead text-muted">Best recovery window</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let failedCount = 0;
+        let testResults = {};
+
+        function fastTest(test, passed) {
+            testResults[test] = passed;
+            const resultDiv = document.getElementById(test.toLowerCase() + '-result');
+            
+            if (passed) {
+                resultDiv.innerHTML = '<div class="alert alert-success p-2"><i class="fas fa-check-circle me-1"></i>PASS</div>';
+            } else {
+                failedCount++;
+                resultDiv.innerHTML = '<div class="alert alert-danger p-2"><i class="fas fa-times-circle me-1"></i>FAIL!</div>';
+                resultDiv.classList.add('pulse-red');
+            }
+            
+            updateStatus();
+        }
+
+        function updateStatus() {
+            const statusTitle = document.getElementById('status-title');
+            const failedTests = document.getElementById('failed-tests');
+            const statusMsg = document.getElementById('status-message');
+            
+            failedTests.textContent = `${failedCount}/3 FAILURES`;
+            
+            if (failedCount === 0) {
+                statusTitle.innerHTML = '<i class="fas fa-shield-alt me-2 text-success"></i>Status: SAFE';
+                statusMsg.textContent = 'No stroke symptoms detected ✅';
+                failedTests.className = 'display-4 fw-bold text-success mb-4';
+            } else if (failedCount === 1) {
+                statusTitle.innerHTML = '<i class="fas fa-exclamation-triangle me-2 text-warning"></i>Status: WARNING';
+                statusMsg.textContent = 'Monitor closely ⚠️';
+                failedTests.className = 'display-4 fw-bold text-warning mb-4';
+            } else {
+                statusTitle.innerHTML = '<i class="fas fa-exclamation-circle me-2 text-danger"></i>Status: STROKE ALERT';
+                statusMsg.textContent = 'CALL 108 IMMEDIATELY! 🚨';
+                failedTests.className = 'display-4 fw-bold text-danger mb-4';
+                document.getElementById('stroke-alert').style.background = '#dc3545';
+            }
+        }
+
+        function finalAlert() {
+            if (failedCount > 0) {
+                document.body.innerHTML = `
+                    <div style="position:fixed;top:0;left:0;width:100vw;height:100vh;background:linear-gradient(45deg, #1e293b, #334155);display:flex;align-items:center;justify-content:center;z-index:99999;font-family:'Orbitron';">
+                    <div style="background:rgba(30,41,59,0.98);padding:50px;border-radius:25px;text-align:center;max-width:500px;border:2px solid #ef4444;box-shadow:0 30px 60px rgba(239,68,68,0.6);">
+                        <i class="fas fa-exclamation-triangle fa-5x text-danger mb-4"></i>
+                        <h1 style="font-size:3rem;color:#ef4444;margin-bottom:20px;text-shadow:0 0 20px rgba(239,68,68,0.8);">🚨 STROKE CONFIRMED!</h1>
+                        <p style="font-size:1.5rem;margin-bottom:30px;color:#e2e8f0;">CALL EMERGENCY 108 NOW!</p>
+                        <a href="tel:+91108" style="background:linear-gradient(45deg, #ef4444, #dc2626);color:white;padding:20px 40px;font-size:1.5rem;border-radius:15px;text-decoration:none;display:inline-block;font-weight:900;box-shadow:0 15px 40px rgba(239,68,68,0.6);">📞 CALL 108 NOW</a>
+                    </div>
+                    </div>
+                `;
+            } else {
+                alert('✅ No stroke symptoms detected. Stay safe!');
+            }
+        }
+
+        // Golden Hour Countdown
+        let timeLeft = 3600;
+        setInterval(() => {
+            let minutes = Math.floor(timeLeft / 60);
+            let seconds = timeLeft % 60;
+            document.getElementById('countdown').textContent = 
+                `${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+            if (timeLeft <= 1800) document.getElementById('countdown').style.color = '#ef4444';
+            timeLeft--;
+        }, 1000);
+
+        // Siren sound effect (silent)
+        setInterval(() => {
+            if (failedCount > 0) {
+                document.querySelector('.siren').style.opacity = '0.3';
+                setTimeout(() => document.querySelector('.siren').style.opacity = '1', 200);
+            }
+        }, 500);
+    </script>
+</body>
+</html>

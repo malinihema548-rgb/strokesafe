@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>🌟 StrokeSafe Innovation Lab</title>
+    //cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    //cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { 
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            color: white; font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            overflow-x: hidden;
+        }
+        .glass-card { 
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 25px;
+            height: 320px;
+            transition: all 0.4s ease;
+            overflow: hidden;
+            position: relative;
+        }
+        .glass-card:hover { 
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 25px 50px rgba(0,123,255,0.3);
+            border-color: #00d4ff;
+        }
+        .feature-icon { 
+            font-size: 4.5rem; 
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #00d4ff, #0099cc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .future-badge {
+            position: absolute; top: 15px; right: 15px;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white; padding: 8px 15px; border-radius: 20px;
+            font-size: 11px; font-weight: bold; animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .rocket-launch {
+            position: fixed; top: 20px; right: 20px; z-index: 999;
+            background: linear-gradient(45deg, #00d4ff, #0099cc);
+            border: none; border-radius: 50px; padding: 15px 25px;
+            color: white; font-weight: bold; font-size: 1.1rem;
+            box-shadow: 0 10px 30px rgba(0,212,255,0.4);
+            animation: glow 2s infinite alternate;
+        }
+        @keyframes glow {
+            from { box-shadow: 0 10px 30px rgba(0,212,255,0.4); }
+            to { box-shadow: 0 10px 30px rgba(0,212,255,0.8); }
+        }
+    </style>
+</head>
+<body>
+    <!-- ROCKET BUTTON -->
+    <a href="/dashboard" class="rocket-launch">
+        <i class="fas fa-rocket me-2"></i>Back to Dashboard
+    </a>
+
+    <div class="container py-5">
+        <!-- HERO -->
+        <div class="text-center mb-5">
+            <h1 class="display-3 fw-bold mb-4" style="background: linear-gradient(45deg, #00d4ff, #ffffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                🌟 INNOVATION LAB
+            </h1>
+            <p class="lead fs-3 text-white-50 mb-4" style="max-width: 700px; margin: auto;">
+                World-First AI Features that will redefine stroke prevention forever
+            </p>
+            <div class="row justify-content-center g-3 mb-5">
+                <div class="col-auto">
+                    <div class="fs-1 fw-bold" style="color: #00d4ff;">5</div>
+                    <div class="text-white-50 small">World-First Features</div>
+                </div>
+                <div class="col-auto">
+                    <div class="fs-1 fw-bold" style="color: #00ff88;">0</div>
+                    <div class="text-white-50 small">Competitors Worldwide</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5 WOW FEATURE CARDS -->
+        <div class="row g-4">
+            
+            <!-- DIGITAL TWIN -->
+            <div class="col-lg-4 col-md-6">
+                <div class="glass-card p-4 text-center h-100">
+                    <div class="future-badge">3D DIGITAL TWIN 🤖</div>
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="fw-bold mb-3 fs-4">Digital Twin</h3>
+                    <p class="text-white-50 mb-4 fs-6">
+                        Your virtual clone predicts future health<br>
+                        <strong>3D Brain lights up red → green!</strong>
+                    </p>
+                    <div class="badge bg-primary bg-opacity-75 text-white fs-6 px-3 py-2">
+                        <i class="fas fa-brain me-2"></i>COMING SOON
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI COACH -->
+            <div class="col-lg-4 col-md-6">
+                <div class="glass-card p-4 text-center h-100">
+                    <div class="future-badge">TALKING DOCTOR 💬</div>
+                    <div class="feature-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3 class="fw-bold mb-3 fs-4">AI Stroke Coach</h3>
+                    <p class="text-white-50 mb-4 fs-6">
+                        24/7 Personal doctor SPEAKS to you<br>
+                        <strong>Voice commands + ChatGPT!</strong>
+                    </p>
+                    <div class="badge bg-success bg-opacity-75 text-white fs-6 px-3 py-2">
+                        <i class="fas fa-microphone me-2"></i>SPEAKS TO YOU
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAMILY RISK -->
+            <div class="col-lg-4 col-md-6">
+                <div class="glass-card p-4 text-center h-100">
+                    <div class="future-badge">GENETIC MAP 🧬</div>
+                    <div class="feature-icon">
+                        <i class="fas fa-dna"></i>
+                    </div>
+                    <h3 class="fw-bold mb-3 fs-4">Family Risk Map</h3>
+                    <p class="text-white-50 mb-4 fs-6">
+                        Heatmap shows family's stroke genetics<br>
+                        <strong>Your inherited risk score!</strong>
+                    </p>
+                    <div class="badge bg-info bg-opacity-75 text-white fs-6 px-3 py-2">
+                        <i class="fas fa-sitemap me-2"></i>FAMILY TREE
+                    </div>
+                </div>
+            </div>
+
+            <!-- AR GAMES -->
+            <div class="col-lg-4 col-md-6">
+                <div class="glass-card p-4 text-center h-100">
+                    <div class="future-badge">BRAIN GAMES 🎮</div>
+                    <div class="feature-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3 class="fw-bold mb-3 fs-4">AR Prevention Games</h3>
+                    <p class="text-white-50 mb-4 fs-6">
+                        Play games → Watch risk % drop!<br>
+                        <strong>Memory + Balance + Breathing</strong>
+                    </p>
+                    <div class="badge bg-warning text-dark fs-6 px-3 py-2">
+                        <i class="fas fa-trophy me-2"></i>RISK ↓ 25%
+                    </div>
+                </div>
+            </div>
+
+            <!-- PREDICTION MARKET -->
+            <div class="col-lg-4 col-md-6">
+                <div class="glass-card p-4 text-center h-100">
+                    <div class="future-badge">BET & WIN 💰</div>
+                    <div class="feature-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3 class="fw-bold mb-3 fs-4">Risk Prediction Market</h3>
+                    <p class="text-white-50 mb-4 fs-6">
+                        Bet on your health → Earn rewards!<br>
+                        <strong>Top 10 = ₹500 prizes!</strong>
+                    </p>
+                    <div class="badge bg-danger bg-opacity-75 text-white fs-6 px-3 py-2">
+                        <i class="fas fa-fire me-2"></i>VIRAL!
+                    </div>
+                </div>
+            </div>
+
+            <!-- PLACEHOLDER FOR 6TH FEATURE -->
+            <div class="col-lg-4 col-md-6">
+                <div class="glass-card p-4 text-center h-100">
+                    <div class="future-badge">🔮 SOON</div>
+                    <div class="feature-icon">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h3 class="fw-bold mb-3 fs-4">Secret Feature #6</h3>
+                    <p class="text-white-50 mb-4 fs-6">
+                        Something even MORE amazing...
+                    </p>
+                    <div class="badge bg-secondary text-white fs-6 px-3 py-2">
+                        <i class="fas fa-eye-slash me-2"></i>CLASSIFIED
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="text-center mt-5 pt-5" style="border-top: 1px solid rgba(255,255,255,0.1);">
+            <h5 class="text-white-50 mb-3">🚀 StrokeSafe Innovation Lab 2026</h5>
+            <p class="text-white-50 small">
+                World's first AI-powered stroke prevention platform<br>
+                Patent pending | Chennai, India 🇮🇳
+            </p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

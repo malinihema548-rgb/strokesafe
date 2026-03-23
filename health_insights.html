@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🏥 Health Insights - StrokeSafe</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+        }
+        .dashboard-header {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        .glass-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 25px;
+            color: white;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 20px;
+            height: 160px !important;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            color: white;
+            text-decoration: none;
+            display: block;
+            overflow: hidden;
+            padding: 1.25rem 1rem !important;
+        }
+        .stat-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+            border-color: rgba(255,255,255,0.5);
+        }
+        .stat-icon {
+            font-size: 2.2em;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+        .card-title {
+            font-size: 1rem !important;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+        .card-text {
+            font-size: 0.8rem !important;
+            opacity: 0.9;
+            line-height: 1.3;
+        }
+        .avatar-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .risk-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: white;
+            background: linear-gradient(135deg, #ff4757, #ff6b6b);
+            box-shadow: 0 20px 40px rgba(255,71,87,0.4);
+        }
+        .risk-label {
+            margin-top: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        .section-title {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .quick-action {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        .quick-action:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border-color: rgba(255,255,255,0.5);
+            color: white;
+        }
+        .insight-panel {
+            background: linear-gradient(135deg, rgba(255,107,107,0.2), rgba(255,107,107,0.1));
+            border: 1px solid rgba(255,107,107,0.4);
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <div class="dashboard-header p-4">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1 class="text-white mb-0">
+                    <i class="fas fa-heartbeat me-2"></i>Health Insights
+                </h1>
+                <a href="/dashboard" class="btn btn-outline-light btn-lg px-4">
+                    <i class="fas fa-arrow-left me-2"></i>Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container my-5 px-4">
+        <!-- MAIN PROFILE SECTION -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="glass-card p-5 text-center">
+                    <div class="avatar-circle">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h2 class="mb-3">{{ username }}</h2>
+                    <div class="mb-4" style="background: rgba(255,255,255,0.2); border-radius: 50px; padding: 0.5rem 1.5rem; display: inline-block;">
+                        <i class="fas fa-id-card me-2"></i>Patient ID: {{ user_id }}
+                    </div>
+                    <div class="row g-4 mt-4">
+                        <div class="col-lg-3 col-md-6">
+                            <div class="stat-card text-center">
+                                <div class="stat-icon" style="color: #74b9ff;"><i class="fas fa-file-medical"></i></div>
+                                <div class="card-title">{{ total_reports }}</div>
+                                <div class="card-text">Total Reports</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="stat-card text-center">
+                                <div class="stat-icon" style="color: #00b894;"><i class="fas fa-stethoscope"></i></div>
+                                <div class="card-title">{{ health_checks }}</div>
+                                <div class="card-text">Health Checks</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="stat-card text-center">
+                                <div class="stat-icon" style="color: #fdcb6e;"><i class="fas fa-calendar-day"></i></div>
+                                <div class="card-title">Feb 2026</div>
+                                <div class="card-text">Member Since</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="risk-circle">
+                                {{ avg_risk }}<span style="font-size: 0.5em;">%</span>
+                            </div>
+                            <div class="risk-label mt-2">
+                                {% if avg_risk > 60 %}🚨 High{% elif avg_risk > 40 %}⚠️ Moderate{% else %}✅ Low{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUICK ACTIONS SECTION -->
+        <div class="feature-section">
+            <h3 class="section-title">
+                <i class="fas fa-bolt text-warning me-2"></i>Quick Actions
+            </h3>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <a href="/predict" class="quick-action">
+                        <div class="stat-icon mb-3" style="color: #ff6b6b; font-size: 2.5em;"><i class="fas fa-brain"></i></div>
+                        <div class="card-title">New Prediction</div>
+                        <div class="card-text">AI Stroke Analysis</div>
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <a href="/reports" class="quick-action">
+                        <div class="stat-icon mb-3" style="color: #f9ca24; font-size: 2.5em;"><i class="fas fa-chart-line"></i></div>
+                        <div class="card-title">View Reports</div>
+                        <div class="card-text">All your history</div>
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <a href="/health-details" class="quick-action">
+                        <div class="stat-icon mb-3" style="color: #4ecdc4; font-size: 2.5em;"><i class="fas fa-notes-medical"></i></div>
+                        <div class="card-title">Update Vitals</div>
+                        <div class="card-text">BP, weight, etc.</div>
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <a href="/settings" class="quick-action">
+                        <div class="stat-icon mb-3" style="color: #6c5ce7; font-size: 2.5em;"><i class="fas fa-cog"></i></div>
+                        <div class="card-title">Smart Settings</div>
+                        <div class="card-text">Alerts & preferences</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- INSIGHT SUMMARY -->
+        <div class="row">
+            <div class="col-12">
+                <div class="glass-card p-5 insight-panel text-center">
+                    <h3 class="mb-4">
+                        <i class="fas fa-chart-line me-2 text-white"></i>
+                        Your Health Summary
+                    </h3>
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <p class="lead mb-3">
+                                From <strong>{{ total_reports }}</strong> predictions and <strong>{{ health_checks }}</strong> health checks,
+                                your average stroke risk is <strong style="color: #ffd700;">{{ avg_risk }}%</strong>.
+                            </p>
+                            {% if avg_risk > 60 %}
+                                <h4 class="text-white mb-0">🚨 HIGH RISK ZONE</h4>
+                                <p class="mb-0">Consult doctor immediately + strict lifestyle changes needed</p>
+                            {% elif avg_risk > 40 %}
+                                <h4 class="text-white mb-0">⚠️ MODERATE RISK</h4>
+                                <p class="mb-0">Regular monitoring + lifestyle improvements recommended</p>
+                            {% else %}
+                                <h4 class="text-white mb-0">✅ LOW RISK ZONE</h4>
+                                <p class="mb-0">Excellent! Keep maintaining healthy habits</p>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-4">
+                            <div class="risk-circle" style="background: {% if avg_risk > 60 %}linear-gradient(135deg, #ff4757, #ff6b6b){% elif avg_risk > 40 %}linear-gradient(135deg, #f39c12, #e67e22){% else %}linear-gradient(135deg, #00b894, #55efc4){% endif %}">
+                                {{ avg_risk }}%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🧠 Stroke Awareness - StrokeSafe</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            -webkit-font-smoothing: antialiased !important;
+            -moz-osx-font-smoothing: grayscale !important;
+        }
+        
+        body { 
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%) !important; 
+            min-height: 100vh;
+            color: #e2e8f0 !important;
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+        }
+        
+        .glass-card {
+            background: rgba(30, 41, 59, 0.95) !important;
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(15, 23, 42, 0.8) !important;
+            border: 1px solid rgba(71, 85, 105, 0.6) !important;
+        }
+        
+        .fast-card {
+            background: linear-gradient(135deg, #dc2626, #b91c1c) !important;
+            color: white !important;
+            border: 2px solid rgba(255,255,255,0.3) !important;
+            box-shadow: 0 25px 50px rgba(220, 38, 38, 0.6) !important;
+        }
+        
+        .warning-card {
+            border-left: 5px solid #ef4444 !important;
+        }
+        
+        h1, .display-4 {
+            color: #f1f5f9 !important;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.5) !important;
+        }
+        
+        .lead {
+            color: #cbd5e1 !important;
+            font-size: 1.4rem !important;
+        }
+        
+        /* EMERGENCY BUTTONS */
+        .btn-outline-danger {
+            border: 2px solid #ef4444 !important;
+            color: #ef4444 !important;
+            background: rgba(239, 68, 68, 0.1) !important;
+            padding: 1rem 2.5rem !important;
+            border-radius: 25px !important;
+            font-weight: 600 !important;
+        }
+        
+        .btn-outline-danger:hover {
+            background: linear-gradient(45deg, #ef4444, #dc2626) !important;
+            color: white !important;
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(45deg, #ef4444, #dc2626) !important;
+            border: none !important;
+            color: white !important;
+            box-shadow: 0 15px 40px rgba(239, 68, 68, 0.6) !important;
+            padding: 1.5rem 4rem !important;
+            border-radius: 25px !important;
+            font-weight: 700 !important;
+            font-size: 1.3rem !important;
+        }
+        
+        .btn-danger:hover {
+            transform: translateY(-3px) scale(1.05) !important;
+            box-shadow: 0 25px 60px rgba(239, 68, 68, 0.8) !important;
+        }
+        
+        .btn-light {
+            background: rgba(255,255,255,0.95) !important;
+            border: 2px solid rgba(255,255,255,0.3) !important;
+            color: #dc2626 !important;
+            font-weight: 700 !important;
+            padding: 1.3rem 4rem !important;
+            border-radius: 25px !important;
+            font-size: 1.2rem !important;
+        }
+        
+        .btn-light:hover {
+            background: white !important;
+            transform: translateY(-3px) scale(1.05) !important;
+            box-shadow: 0 20px 50px rgba(255,255,255,0.4) !important;
+            color: #b91c1c !important;
+        }
+        
+        /* COLORS */
+        .text-primary { color: #60a5fa !important; }
+        .text-success { color: #10b981 !important; }
+        .text-info { color: #06b6d4 !important; }
+        .text-warning { color: #f59e0b !important; }
+        .text-danger { color: #ef4444 !important; }
+        
+        /* LIST ELEMENTS */
+        .bg-danger.rounded-circle {
+            background: linear-gradient(45deg, #dc2626, #b91c1c) !important;
+        }
+        
+        .bg-success {
+            background: linear-gradient(45deg, #10b981, #059669) !important;
+        }
+        
+        small, h5 {
+            color: #94a3b8 !important;
+        }
+        
+        h2, h3, h4 {
+            color: #f1f5f9 !important;
+        }
+        
+        strong {
+            color: #f1f5f9 !important;
+            font-weight: 700 !important;
+        }
+        
+        /* FAST LETTERS */
+        .display-1 {
+            color: #fef7e0 !important;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.5) !important;
+            font-weight: 900 !important;
+        }
+    </style>
+</head>
+<body class="py-5">
+    <div class="container">
+        <!-- Header -->
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <a href="/dashboard" class="btn btn-outline-danger btn-lg mb-4 px-5">
+                    <i class="fas fa-arrow-left me-2"></i> Back to Dashboard
+                </a>
+                <h1 class="display-4 mb-4">
+                    <i class="fas fa-book-medical text-warning me-3"></i>Stroke Awareness
+                </h1>
+                <p class="lead mb-0">Know the signs - Save a life! 🚨</p>
+            </div>
+        </div>
+
+        <!-- FAST TEST - TOP PRIORITY -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="glass-card fast-card p-5 text-center">
+                    <h2 class="mb-4" style="color: #fef7e0 !important;">
+                        <i class="fas fa-exclamation-triangle me-3" style="color: #fef7e0;"></i>FAST TEST
+                    </h2>
+                    <p class="lead mb-5" style="color: rgba(255,255,255,0.95) !important;">
+                        If ANY symptom appears → CALL EMERGENCY NOW!
+                    </p>
+                    
+                    <div class="row text-center g-4">
+                        <div class="col-md-3">
+                            <div class="display-1 mb-3">F</div>
+                            <h4 style="color: #fef7e0 !important;">{{ fast_test.F }}</h4>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="display-1 mb-3">A</div>
+                            <h4 style="color: #fef7e0 !important;">{{ fast_test.A }}</h4>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="display-1 mb-3">S</div>
+                            <h4 style="color: #fef7e0 !important;">{{ fast_test.S }}</h4>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="display-1 mb-3">T</div>
+                            <h4 style="color: #fef7e0 !important;"><strong>{{ fast_test.T }}</strong></h4>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-5">
+                        <a href="/emergency" class="btn btn-light btn-lg px-5 py-3 fs-4">
+                            <i class="fas fa-phone me-2"></i>EMERGENCY NOW
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- WARNING SIGNS -->
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto">
+                <div class="glass-card p-5 warning-card">
+                    <h3 class="text-danger mb-4"><i class="fas fa-exclamation-circle me-2"></i>5 Major Warning Signs</h3>
+                    <div class="row">
+                        {% for sign in warning_signs %}
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-danger text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 35px; height: 35px;">
+                                    <i class="fas fa-exclamation"></i>
+                                </div>
+                                <div>
+                                    <strong>{{ sign }}</strong>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STROKE STATS -->
+        <div class="row mb-5">
+            <div class="col-md-6">
+                <div class="glass-card p-5 text-center">
+                    <i class="fas fa-chart-line fa-4x text-primary mb-4"></i>
+                    <h3 style="color: #f1f5f9 !important;">Every 40 Seconds</h3>
+                    <div class="display-1 fw-bold text-danger mb-3">1 STROKE</div>
+                    <p class="lead" style="color: #94a3b8 !important;">Someone in the world has a stroke</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="glass-card p-5 text-center">
+                    <i class="fas fa-clock fa-4x text-warning mb-4"></i>
+                    <h3 style="color: #f1f5f9 !important;">First 3 Hours</h3>
+                    <div class="display-1 fw-bold text-success mb-3">GOLDEN WINDOW</div>
+                    <p class="lead" style="color: #94a3b8 !important;">90% recovery chance if treated FAST</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PREVENTION TIPS -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="glass-card p-5">
+                    <h3 class="text-success mb-4"><i class="fas fa-shield-alt me-2"></i>80% Preventable!</h3>
+                    <div class="row text-center">
+                        <div class="col-md-3 mb-4">
+                            <i class="fas fa-ban-smoking fa-3x text-danger mb-3"></i>
+                            <h5>Quit Smoking</h5>
+                        </div>
+                        <div class="col-md-3 mb-4">
+                            <i class="fas fa-tint fa-3x text-primary mb-3"></i>
+                            <h5>Control BP</h5>
+                        </div>
+                        <div class="col-md-3 mb-4">
+                            <i class="fas fa-dumbbell fa-3x text-success mb-3"></i>
+                            <h5>Exercise</h5>
+                        </div>
+                        <div class="col-md-3 mb-4">
+                            <i class="fas fa-apple-alt fa-3x text-warning mb-3"></i>
+                            <h5>Healthy Diet</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EMERGENCY BUTTONS -->
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <a href="/emergency" class="btn btn-danger btn-lg w-100 py-4 fs-3">
+                    <i class="fas fa-exclamation-triangle me-2"></i>EMERGENCY CHECK
+                </a>
+            </div>
+            <div class="col-md-6 mb-3">
+                <a href="/dashboard" class="btn btn-outline-danger btn-lg w-100 py-4 fs-3">
+                    <i class="fas fa-home me-2"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

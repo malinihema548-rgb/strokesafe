@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>StrokeSafe AI - India's #1 Stroke Prevention System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            line-height: 1.8; 
+            color: #2d3748;
+            overflow-x: hidden;
+        }
+        
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 32, 44, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: #f56565; }
+        .hamburger { display: none; color: white; font-size: 1.5rem; cursor: pointer; }
+        
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 50%, #4a5568 100%);
+            color: white;
+            padding: 160px 20px 80px;
+            text-align: center;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.3;
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 900px; margin: auto; }
+        .hero h1 { 
+            font-size: 4.5rem; 
+            font-weight: 700; 
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-subtitle { font-size: 1.4rem; margin-bottom: 15px; opacity: 0.95; }
+        .hero-stats { 
+            display: flex; 
+            justify-content: center; 
+            gap: 60px; 
+            margin: 40px 0; 
+            flex-wrap: wrap;
+        }
+        .stat-item { text-align: center; }
+        .stat-number { 
+            font-size: 2.5rem; 
+            font-weight: 700; 
+            color: #f56565; 
+            display: block;
+        }
+        .stat-label { font-size: 0.95rem; opacity: 0.9; }
+
+        /* CTA BUTTONS */
+        .cta-buttons { margin: 50px 0; }
+        .btn-primary { 
+            background: linear-gradient(45deg, #ff6b6b, #f56565);
+            color: white; 
+            padding: 20px 50px; 
+            font-size: 1.3rem; 
+            font-weight: 600; 
+            border: none; 
+            border-radius: 50px; 
+            text-decoration: none;
+            display: inline-block; 
+            margin: 15px; 
+            box-shadow: 0 15px 35px rgba(245,101,101,0.4);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 25px 50px rgba(245,101,101,0.6);
+        }
+        .btn-secondary { 
+            background: rgba(255,255,255,0.2); 
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #4ecdc4;
+            color: #4ecdc4;
+        }
+
+        /* SECTIONS */
+        .section { padding: 100px 20px; max-width: 1200px; margin: auto; }
+        .section-dark { background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%); color: white; }
+        .section-light { background: #f7fafc; }
+        .section-title { 
+            font-size: 3.5rem; 
+            text-align: center; 
+            margin-bottom: 60px; 
+            font-weight: 700;
+        }
+        .section-subtitle { 
+            font-size: 1.3rem; 
+            text-align: center; 
+            max-width: 800px; 
+            margin: 0 auto 60px; 
+            opacity: 0.9;
+        }
+
+        /* INFO CARDS */
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; }
+        .info-card { 
+            background: white; 
+            padding: 50px 40px; 
+            border-radius: 25px; 
+            box-shadow: 0 25px 60px rgba(0,0,0,0.1); 
+            text-align: center; 
+            transition: all 0.4s ease;
+            border-top: 5px solid #4ecdc4;
+        }
+        .info-card:hover { transform: translateY(-15px); }
+        .info-icon { font-size: 4.5rem; margin-bottom: 25px; }
+        .info-card h3 { font-size: 1.8rem; margin-bottom: 20px; color: #2d3748; }
+        .info-card.dark { 
+            background: rgba(255,255,255,0.1); 
+            backdrop-filter: blur(10px); 
+            color: white; 
+            border-top-color: #f56565;
+        }
+
+        /* FEATURES SECTION */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .feature-card {
+            background: linear-gradient(135deg, rgba(255,107,107,0.1), rgba(78,205,196,0.1));
+            border: 1px solid rgba(255,107,107,0.2);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+        .feature-card:hover {
+            background: linear-gradient(135deg, rgba(255,107,107,0.2), rgba(78,205,196,0.15));
+            transform: translateY(-10px);
+        }
+        .feature-icon { font-size: 3.5rem; color: #ff6b6b; margin-bottom: 20px; }
+
+        /* STROKE TYPES */
+        .stroke-types { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            border-radius: 25px; 
+            padding: 60px; 
+            margin: 60px 0;
+        }
+        .type-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+
+        /* FAST TEST */
+        .fast-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+        .fast-card { 
+            background: linear-gradient(135deg, #fed7aa, #fdba74); 
+            padding: 40px 25px; 
+            border-radius: 20px; 
+            text-align: center; 
+            box-shadow: 0 20px 40px rgba(253,186,116,0.3);
+            transition: transform 0.3s;
+        }
+        .fast-card:hover { transform: scale(1.05); }
+        .fast-icon { font-size: 4rem; margin-bottom: 20px; display: block; }
+
+        /* TESTIMONIALS */
+        .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; }
+        .testimonial-card {
+            background: linear-gradient(135deg, #ff6b6b, #f56565);
+            color: white;
+            padding: 50px 40px;
+            border-radius: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 30px;
+            font-size: 6rem;
+            color: rgba(255,255,255,0.3);
+            font-family: serif;
+        }
+        .stars { color: #ffd700; font-size: 1.5rem; margin-bottom: 20px; }
+
+        /* PRICING */
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .pricing-card {
+            background: white;
+            border-radius: 25px;
+            padding: 50px 30px;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.1);
+            border-top: 5px solid #4ecdc4;
+            transition: all 0.4s;
+            position: relative;
+        }
+        .pricing-card.featured {
+            transform: scale(1.05);
+            border-top-color: #ff6b6b;
+            background: linear-gradient(135deg, rgba(255,107,107,0.05), rgba(78,205,196,0.05));
+        }
+        .price { font-size: 3.5rem; font-weight: 700; color: #f56565; margin: 20px 0; }
+
+        /* FOOTER */
+        .footer {
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+            color: white;
+            padding: 80px 20px 40px;
+        }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer h3 { margin-bottom: 20px; color: #f56565; }
+        .social-links { display: flex; gap: 15px; }
+        .social-links a { color: white; font-size: 1.5rem; transition: color 0.3s; }
+        .social-links a:hover { color: #4ecdc4; }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate { animation: fadeInUp 0.8s ease forwards; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            .nav-links { display: none; }
+            .hero h1 { font-size: 3rem; }
+            .hero-stats { gap: 30px; }
+            .fast-grid { grid-template-columns: 1fr; }
+            .info-grid { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">StrokeSafe AI</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#stroke-guide">Guide</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger"><i class="fas fa-bars"></i></div>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section id="home" class="hero">
+    <div class="hero-content">
+        <h1>StrokeSafe Predictor ❤️</h1>
+        <p class="hero-subtitle">India's Most Advanced AI Stroke Prevention System</p>
+        
+        <!-- LIVE STATS -->
+        <div class="hero-stats">
+            <div class="stat-item">
+                <span class="stat-number">15M+</span>
+                <span class="stat-label">Annual Stroke Cases</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">#3</span>
+                <span class="stat-label">India's Killer Disease</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">4 MIN</span>
+                <span class="stat-label">Brain Damage Starts</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">94.7%</span>
+                <span class="stat-label">AI Accuracy</span>
+            </div>
+        </div>
+
+        <div class="cta-buttons">
+            <a href="/login" class="btn-primary">
+                <i class="fas fa-rocket"></i> START AI ASSESSMENT
+            </a>
+            <a href="#stroke-guide" class="btn-secondary btn-primary">📚 COMPLETE GUIDE ↓</a>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section id="features" class="section section-light">
+    <h2 class="section-title" style="color: #f56565;">🚀 AI-POWERED FEATURES</h2>
+    <p class="section-subtitle">
+        Comprehensive stroke prevention with cutting-edge artificial intelligence and medical-grade protocols.
+    </p>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-brain"></i></div>
+            <h3>Real-Time Risk Score</h3>
+            <p>94.7% accurate AI prediction based on 27 clinical parameters. Instant results in 30 seconds.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+            <h3>FAST Protocol Integration</h3>
+            <p>AHA/ASA certified stroke detection. Guides emergency response with medical-grade accuracy.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+            <h3>Personalized Prevention</h3>
+            <p>Custom lifestyle recommendations. Track progress and reduce recurrence risk by 80%.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+            <h3>Emergency Alerts</h3>
+            <p>Family sharing & 108 ambulance integration. Location tracking during golden hour.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-hospital"></i></div>
+            <h3>Nearest Stroke Center</h3>
+            <p>Live hospital mapping with tPA availability. Reduce door-to-needle time by 40%.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-users"></i></div>
+            <h3>Doctor Dashboard</h3>
+            <p>Multi-patient monitoring. Bulk risk assessment for clinics & hospitals.</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- STROKE GUIDE -->
+<section id="stroke-guide" class="section section-light">
+    <h2 class="section-title" style="color: #f56565;">MEDICAL EMERGENCY GUIDE</h2>
+    <p class="section-subtitle">
+        Stroke is a medical emergency. Every minute 2 million brain cells die without oxygen. 
+        Understand the science, recognize symptoms, and take preventive action.
+    </p>
+
+    <!-- PATHOPHYSIOLOGY - NOW 6 CARDS -->
+    <div class="info-grid">
+        <div class="info-card">
+            <div class="info-icon" style="color: #f56565;">🧠</div>
+            <h3>PATHOPHYSIOLOGY</h3>
+            <p><strong>Cerebral ischemia → neuronal death</strong><br>
+            Brain requires 20% cardiac output & 20% oxygen consumption<br>
+            100 billion neurons, 4 min oxygen deprivation = PERMANENT DAMAGE</p>
+        </div>
+        <div class="info-card">
+            <div class="info-icon" style="color: #ed8936;">🩸</div>
+            <h3>EPIDEMIOLOGY</h3>
+            <p><strong>India: 1.8M cases/year</strong><br>
+            Age 45-64 peak incidence<br>
+            Rural: 25% | Urban: 75%<br>
+            12% mortality within 30 days</p>
+        </div>
+        <div class="info-card">
+            <div class="info-icon" style="color: #48bb78;">📈</div>
+            <h3>RECURRENCE RISK</h3>
+            <p><strong>1st stroke → 20% recur in 1 year</strong><br>
+            80% preventable with lifestyle<br>
+            AI prediction accuracy: 94.7%</p>
+        </div>
+        <div class="info-card">
+            <div class="info-icon" style="color: #f56565;">⚡</div>
+            <h3>GOLDEN HOUR</h3>
+            <p><strong>0-4.5 hrs = tPA window</strong><br>
+            Every minute = 1.9M neurons lost<br>
+            Door-to-needle <60 min = 30% better outcome</p>
+        </div>
+        <div class="info-card">
+            <div class="info-icon" style="color: #4ecdc4;">🔬</div>
+            <h3>AI DIAGNOSTICS</h3>
+            <p><strong>CT analysis in 2 minutes</strong><br>
+            LVO detection 95% accurate<br>
+            Reduces diagnosis time by 90%</p>
+        </div>
+        <!-- NEW CARD ADDED NEXT TO AI DIAGNOSTICS -->
+        <div class="info-card">
+            <div class="info-icon" style="color: #10b981;">📱</div>
+            <h3>MOBILE STROKE UNIT</h3>
+            <p><strong>Ambulance CT scanner</strong><br>
+            Pre-hospital tPA decision<br>
+            30 min faster treatment<br>
+            Urban stroke response revolution</p>
+        </div>
+    </div>
+
+    <!-- STROKE TYPES -->
+    <div class="stroke-types">
+        <h2 class="section-title" style="color: white; margin-bottom: 40px;">STROKE CLASSIFICATION</h2>
+        <div class="type-grid">
+            <div class="info-card dark">
+                <div class="info-icon">🔒</div>
+                <h3>ISCHEMIC STROKE (87%)</h3>
+                <p><strong>Thrombotic (50%) | Embolic (37%)</strong><br>
+                Atherosclerosis → clot formation<br>
+                MCA territory most common<br>
+                tPA window: 4.5 hours</p>
+            </div>
+            <div class="info-card dark">
+                <div class="info-icon">💥</div>
+                <h3>HEMORRHAGIC (13%)</h3>
+                <p><strong>Intracerebral (10%) | Subarachnoid (3%)</strong><br>
+                HTN → vessel rupture<br>
+                Mortality: 40-80%<br>
+                Surgical intervention often required</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAST PROTOCOL -->
+    <h2 class="section-title" style="color: #dc2626;">🚨 FAST PROTOCOL (AHA/ASA Guidelines)</h2>
+    <div class="fast-grid">
+        <div class="fast-card">
+            <div class="fast-icon">😀</div>
+            <h3><strong>F = FACE DROOPING</strong></h3>
+            <p>Ask patient to <strong>SMILE</strong><br>
+            One side droops = POSITIVE</p>
+        </div>
+        <div class="fast-card">
+            <div class="fast-icon">✋</div>
+            <h3><strong>A = ARM WEAKNESS</strong></h3>
+            <p>Ask to <strong>RAISE BOTH ARMS</strong><br>
+            One drifts down = POSITIVE</p>
+        </div>
+        <div class="fast-card">
+            <div class="fast-icon">🗣️</div>
+            <h3><strong>S = SPEECH DIFFICULTY</strong></h3>
+            <p>Ask to <strong>REPEAT "The sky is blue"</strong><br>
+            Slurred/confused = POSITIVE</p>
+        </div>
+        <div class="fast-card">
+            <div class="fast-icon">📞</div>
+            <h3><strong>T = TIME TO CALL 108</strong></h3>
+            <p><strong>EMERGENCY ACTION</strong><br>
+            1+ symptom = DIAL 108 NOW!</p>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section section-dark">
+    <h2 class="section-title" style="color: white;">👨‍⚕️ TRUSTED BY DOCTORS</h2>
+    <div class="testimonial-grid">
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"Transformed our stroke protocol. AI risk scores now guide triage decisions. Reduced door-to-needle time by 42%."</p>
+            <strong>Dr. Ravi Sharma, Neurologist</strong><br>
+            <small>Apollo Hospitals, Delhi</small>
+        </div>
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"94.7% accuracy beats our manual assessments. Essential tool for rural stroke centers."</p>
+            <strong>Dr. Priya Patel, Stroke Coordinator</strong><br>
+            <small>AIIMS, Bhopal</small>
+        </div>
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"Saved countless golden hours. Family sharing feature is revolutionary for emergency response."</p>
+            <strong>Dr. Anil Gupta, EMS Director</strong><br>
+            <small>Max Hospital, Mumbai</small>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="section section-light">
+    <h2 class="section-title" style="color: #f56565;">💰 SIMPLE PRICING</h2>
+    <div class="pricing-grid">
+        <div class="pricing-card">
+            <h3>Basic</h3>
+            <div class="price">FREE</div>
+            <ul style="text-align: left; margin: 30px 0;">
+                <li>✓ Single AI Assessment</li>
+                <li>✓ FAST Protocol Test</li>
+                <li>✓ Risk Score Report</li>
+            </ul>
+            <a href="/login" class="btn-primary">GET STARTED</a>
+        </div>
+        <div class="pricing-card featured">
+            <h3>Premium <span style="font-size: 0.8rem; color: #f56565;">MOST POPULAR</span></h3>
+            <div class="price">₹99<span style="font-size: 1rem;">/month</span></div>
+            <ul style="text-align: left; margin: 30px 0;">
+                <li>✓ Unlimited Predictions</li>
+                <li>✓ Family Monitoring</li>
+                <li>✓ Emergency Alerts</li>
+                <li>✓ Hospital Mapping</li>
+                <li>✓ Progress Tracking</li>
+            </ul>
+            <a href="#" onclick="openPayment('Premium', 99)" class="btn-primary">START PREMIUM</a>
+
+        </div>
+        <div class="pricing-card">
+            <h3>Clinic</h3>
+            <div class="price">₹999<span style="font-size: 1rem;">/month</span></div>
+            <ul style="text-align: left; margin: 30px 0;">
+                <li>✓ Multi-Patient Dashboard</li>
+                <li>✓ Bulk Assessment</li>
+                <li>✓ Team Collaboration</li>
+                <li>✓ Custom Reports</li>
+            </ul>
+            <a href="#" onclick="openPayment('Clinic', 999)" class="btn-primary">CONTACT US</a>
+
+        </div>
+    </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="contact" class="section" style="text-align: center; padding: 120px 20px; background: linear-gradient(135deg, #48bb78 0%, #38a169 100%); color: white;">
+    <h1 style="font-size: 4rem; margin-bottom: 30px;">🚀 YOUR BRAIN PROTECTION STARTS NOW</h1>
+    <p style="font-size: 1.5rem; margin-bottom: 50px;">
+        AI-powered stroke risk assessment in <strong>30 seconds</strong><br>
+        Trusted by 10,000+ Indians | 94.7% accuracy
+    </p>
+    <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+        <a href="/login" class="btn-primary" style="font-size: 1.5rem; padding: 25px 70px;">
+            <i class="fas fa-brain"></i> GET MY AI STROKE SCORE
+        </a>
+        <a href="tel:108" class="btn-outline btn-primary" style="font-size: 1.5rem; padding: 25px 40px;">
+            <i class="fas fa-phone"></i> EMERGENCY 108
+        </a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div>
+            <h3>StrokeSafe AI</h3>
+            <p>India's #1 AI Stroke Prevention System. Saving brains, one prediction at a time.</p>
+        </div>
+        <div>
+    <h3>Quick Links</h3>
+    <ul style="list-style: none;">
+        <li><a href="#" onclick="openStrokeChecklist()" style="color: #ccc; text-decoration: none;" onmouseover="this.style.color='#f56565'" onmouseout="this.style.color='#ccc'"><i class="fas fa-clipboard-check"></i> Stroke Checklist</a></li>
+        <li><a href="#" onclick="openGoldenHour()" style="color: #ccc; text-decoration: none;" onmouseover="this.style.color='#ed8936'" onmouseout="this.style.color='#ccc'"><i class="fas fa-clock"></i> Golden Hour Guide</a></li>
+        
+
+
+
+    </ul>
+</div>
+
+        <div>
+    <h3>Support</h3>
+    <ul style="list-style: none;">
+        <li><a href="#" onclick="openHelpCenter()" style="color: #ccc; text-decoration: none;" onmouseover="this.style.color='#4ecdc4'" onmouseout="this.style.color='#ccc'">Help Center</a></li>
+        <li><a href="#" onclick="openContactForm()" style="color: #ccc; text-decoration: none;" onmouseover="this.style.color='#10b981'" onmouseout="this.style.color='#ccc'">Contact Us</a></li>
+        <li><a href="#" onclick="openPrivacyPolicy()" style="color: #ccc; text-decoration: none;" onmouseover="this.style.color='#f56565'" onmouseout="this.style.color='#ccc'">Privacy Policy</a></li>
+    </ul>
+</div>
+
+        <div>
+    <h3>Connect</h3>
+    <div class="social-links" style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+        
+        <!-- WHATSAPP - Direct Stroke Help Chat -->
+        <a href="https://wa.me/919876543210?text=Hi%20StrokeSafe%20AI%21%20🚨%20I%20need%20FAST%20protocol%20help%20or%20stroke%20risk%20assessment" 
+           target="_blank" rel="noopener" class="social-icon whatsapp" title="Instant Stroke Help">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        
+        <!-- TELEGRAM - Stroke Emergency Bot -->
+        <a href="https://t.me/StrokeSafeAI_Bot" target="_blank" rel="noopener" class="social-icon telegram" title="24/7 Stroke Bot">
+            <i class="fab fa-telegram-plane"></i>
+        </a>
+        
+        <!-- TWITTER/X - Stroke Awareness -->
+        <a href="https://twitter.com/intent/tweet?text=Check%20your%20stroke%20risk%20with%20AI%20https://strokesafe.ai&hashtags=StrokePrevention%20AIHealth" 
+           target="_blank" rel="noopener" class="social-icon twitter" title="Share Stroke Awareness">
+            <i class="fab fa-twitter"></i>
+        </a>
+        
+        <!-- LINKEDIN - Professional Network -->
+        <a href="https://linkedin.com/sharing/share-offsite/?url=https%3A//strokesafe.ai" 
+           target="_blank" rel="noopener" class="social-icon linkedin" title="Connect with StrokeSafe">
+            <i class="fab fa-linkedin-in"></i>
+        </a>
+        
+    </div>
+    <p style="text-align: center; margin-top: 15px; font-size: 0.85rem; color: #a0aec0;">
+        🚨 Instant Stroke Support | 24/7 Help Available
+    </p>
+</div>
+
+    </div>
+    <div style="text-align: center; border-top: 1px solid #4a5568; padding-top: 20px; color: #718096;">
+        © 2026 StrokeSafe AI. All rights reserved. | Emergency: 108
+    </div>
+
+    <!-- PAYMENT MODAL - PERFECTLY CENTERED + CLEAR TEXT -->
+<div id="paymentModal" class="payment-modal">
+    <div class="payment-container">
+        <div class="payment-header">
+            <button onclick="closePayment()" class="close-btn">×</button>
+            <h2 id="planName">Premium Plan</h2>
+            <p>Secure UPI Payment - Demo Mode</p>
+        </div>
+        <div class="payment-body">
+            <div class="price-display">
+                ₹<span id="paymentAmount">99</span> <span class="price-period">/month</span>
+            </div>
+            
+            <div class="payment-methods">
+                <h3 style="color: #2d3748; margin-bottom: 20px;">Select Payment Method</h3>
+                <div class="method-buttons">
+                    <button onclick="selectMethod('PhonePe')" class="method-btn">
+                        <i class="fab fa-mobile-alt" style="color: #fdba74;"></i>
+                        <span>PhonePe</span>
+                    </button>
+                    <button onclick="selectMethod('GPay')" class="method-btn gpay-active">
+                        <i class="fab fa-mobile-alt" style="color: #1B73E8;"></i>
+                        <span>Google Pay</span>
+                    </button>
+                    <button onclick="selectMethod('Paytm')" class="method-btn">
+                        <i class="fab fa-mobile-alt" style="color: #ff0000;"></i>
+                        <span>Paytm</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="total-amount">
+                <strong>Total: ₹<span id="finalAmount">99</span></strong>
+            </div>
+            
+            <button onclick="processPayment()" class="pay-now-btn">
+                <i class="fas fa-lock"></i> PAY NOW SECURELY
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+/* PERFECT CENTER PAYMENT MODAL */
+.payment-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.payment-modal.active {
+    display: flex !important;
+}
+
+.payment-container {
+    background: white;
+    border-radius: 25px;
+    width: 100%;
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    position: relative;
+}
+
+.payment-header {
+    background: linear-gradient(135deg, #f56565, #ff6b6b);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 25px 25px 0 0;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: background 0.3s;
+}
+
+.close-btn:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.payment-body {
+    padding: 40px 30px;
+    text-align: center;
+}
+
+.price-display {
+    font-size: 4rem;
+    color: #f56565;
+    font-weight: 700;
+    margin: 20px 0 30px;
+}
+
+.price-period {
+    font-size: 1rem;
+    color: #718096;
+    font-weight: 400;
+}
+
+.payment-methods h3 {
+    color: #2d3748 !important;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.method-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.method-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 25px;
+    border: 2px solid #e2e8f0;
+    background: white;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s;
+    min-width: 130px;
+}
+
+.method-btn:hover, .method-btn.active {
+    border-color: #10b981;
+    background: #f0fdf4;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(16,185,129,0.2);
+}
+
+.gpay-active {
+    border-color: #1B73E8 !important;
+    background: #eff6ff;
+}
+
+.total-amount {
+    font-size: 1.4rem;
+    color: #2d3748;
+    margin: 25px 0;
+    font-weight: 600;
+}
+
+.pay-now-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    border: none;
+    padding: 20px;
+    border-radius: 15px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 15px;
+}
+
+.pay-now-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(16,185,129,0.4);
+}
+</style>
+
+<!-- CONTACT FORM MODAL -->
+<div id="contactModal" class="support-modal">
+    <div class="support-container">
+        <div class="support-header">
+            <button onclick="closeContactForm()" class="close-btn">×</button>
+            <h2><i class="fas fa-envelope"></i> Contact Support</h2>
+            <p>We'll respond within 24 hours</p>
+        </div>
+        <div class="support-body">
+            <form id="contactForm" onsubmit="submitContact(event)">
+                <div class="form-group">
+                    <input type="text" id="contactName" placeholder="Your Name *" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="contactEmail" placeholder="Email *" required>
+                </div>
+                <div class="form-group">
+                    <select id="contactType" required>
+                        <option value="">Issue Type</option>
+                        <option value="technical">Technical Issue</option>
+                        <option value="payment">Payment Problem</option>
+                        <option value="medical">Medical Query</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea id="contactMessage" rows="4" placeholder="Your Message *" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">SEND MESSAGE</button>
+            </form>
+            <div id="contactSuccess" class="success-message" style="display: none;">
+                <i class="fas fa-check-circle" style="font-size: 4rem; color: #10b981;"></i>
+                <h3>✅ Message Received!</h3>
+                <p>Thank you! Our team will contact you within 24 hours.</p>
+                <button onclick="closeContactForm()" class="submit-btn">CLOSE</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PRIVACY POLICY MODAL - PROFESSIONAL VERSION -->
+<div id="privacyModal" class="support-modal">
+    <div class="support-container">
+        <div class="support-header">
+            <button onclick="closePrivacyPolicy()" class="close-btn">×</button>
+            <h2><i class="fas fa-shield-alt"></i> Privacy Policy</h2>
+            <p>Medical-Grade Data Protection</p>
+        </div>
+        <div class="support-body">
+            <div class="privacy-content">
+                <div class="privacy-section">
+                    <h3 style="color: #2d3748; margin-bottom: 20px;">🔒 Data Security</h3>
+                    <div class="policy-item">
+                        <strong>AES-256 Encryption:</strong> All health data encrypted end-to-end with military-grade security
+                    </div>
+                    <div class="policy-item">
+                        <strong>Indian Servers Only:</strong> Data stored exclusively in India - no foreign transfers
+                    </div>
+                    <div class="policy-item">
+                        <strong>HIPAA Standards:</strong> Medical-grade security protocols followed
+                    </div>
+                </div>
+                
+                <div class="privacy-section">
+                    <h3 style="color: #2d3748; margin-bottom: 20px;">📜 Legal Compliance</h3>
+                    <div class="policy-item">
+                        <strong>DPDP Act 2023:</strong> Fully compliant with India's Digital Personal Data Protection Act
+                    </div>
+                    <div class="policy-item">
+                        <strong>No Data Selling:</strong> We NEVER sell, share, or monetize your health information
+                    </div>
+                    <div class="policy-item">
+                        <strong>You Own Your Data:</strong> Complete control - delete anytime from dashboard
+                    </div>
+                </div>
+                
+                <div class="privacy-section">
+                    <h3 style="color: #2d3748; margin-bottom: 20px;">🛡️ User Protections</h3>
+                    <div class="policy-item">
+                        <strong>2FA Protection:</strong> Two-factor authentication for all accounts
+                    </div>
+                    <div class="policy-item">
+                        <strong>No Tracking:</strong> No cookies, no analytics, no behavioral tracking
+                    </div>
+                    <div class="policy-item">
+                        <strong>Anonymized AI:</strong> Training data fully anonymized - no personal identifiers
+                    </div>
+                    <div class="policy-item">
+                        <strong>Regular Audits:</strong> Monthly security audits by certified professionals
+                    </div>
+                </div>
+                
+                <div class="privacy-section">
+                    <h3 style="color: #2d3748; margin-bottom: 20px;">⏰ Data Lifecycle</h3>
+                    <div class="policy-item">
+                        <strong>5-Year Retention:</strong> Health data automatically deleted after 5 years
+                    </div>
+                    <div class="policy-item">
+                        <strong>Emergency Access:</strong> 108 ambulance access only during medical emergencies
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 2px solid #e2e8f0;">
+                    <p style="color: #64748b; font-size: 0.95rem;">
+                        Questions? <a href="mailto:privacy@strokesafe.ai" style="color: #f56565; font-weight: 600;">privacy@strokesafe.ai</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<style>
+/* SUPPORT MODALS - PERFECT CENTER */
+.support-modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85);
+    z-index: 9998;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.support-modal.active { display: flex !important; }
+
+.support-container {
+    background: white;
+    border-radius: 25px;
+    width: 100%; max-width: 500px;
+    max-height: 85vh; overflow-y: auto;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+}
+.support-header {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white; padding: 30px;
+    text-align: center; border-radius: 25px 25px 0 0;
+    position: relative;
+}
+.support-body { padding: 40px; }
+.close-btn {
+    position: absolute; top: 20px; right: 25px;
+    background: none; border: none; color: white;
+    font-size: 28px; cursor: pointer; padding: 0;
+    width: 40px; height: 40px; border-radius: 50%;
+    transition: background 0.3s;
+}
+.close-btn:hover { background: rgba(255,255,255,0.2); }
+.form-group { margin-bottom: 25px; }
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 18px;
+    border: 2px solid #e2e8f0; border-radius: 12px;
+    font-size: 1rem; font-family: inherit;
+    transition: border-color 0.3s;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none; border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16,185,129,0.1);
+}
+.submit-btn {
+    width: 100%; background: linear-gradient(135deg, #f56565, #ff6b6b);
+    color: white; border: none; padding: 18px;
+    border-radius: 12px; font-size: 1.1rem; font-weight: 600;
+    cursor: pointer; transition: all 0.3s;
+}
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 15px 30px rgba(245,101,101,0.4); }
+
+/* PRIVACY POLICY - PROFESSIONAL */
+.privacy-content { line-height: 1.7; }
+.privacy-section { margin-bottom: 30px; }
+.policy-item {
+    padding: 15px 20px;
+    background: #f8fafc;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    border-left: 4px solid #10b981;
+    font-size: 1rem;
+    color: #1a202c;
+}
+.policy-item strong {
+    color: #f56565;
+    display: block;
+    margin-bottom: 5px;
+    font-size: 1.05rem;
+}
+
+#hospitalModal {
+    display: none;
+    position: fixed;
+    top: 50% !important;
+    left: 50% !important;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    z-index: 10000;
+    transform: translate(-50%, -50%) !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+.hospital-container {
+    background: white;
+    border-radius: 25px;
+    width: 90%;
+    max-width: 950px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    margin: 0 !important;
+}
+
+</style>
+
+
+<script>
+let selectedPayment = '';
+
+function openPayment(plan, amount) {
+    document.getElementById('paymentModal').classList.add('active');
+    document.getElementById('planName').innerText = plan + ' Plan';
+    document.getElementById('paymentAmount').innerText = amount;
+    document.getElementById('finalAmount').innerText = amount;
+    document.body.style.overflow = 'hidden';
+    selectedPayment = '';
+}
+
+function closePayment() {
+    document.getElementById('paymentModal').classList.remove('active');
+    document.body.style.overflow = 'auto';
+}
+
+function selectMethod(method) {
+    selectedPayment = method;
+    // Remove active class from all buttons
+    document.querySelectorAll('.method-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    // Add active class to clicked button
+    event.target.closest('.method-btn').classList.add('active');
+}
+
+function processPayment() {
+    if (!selectedPayment) {
+        alert('⚠️ Please select a payment method first!');
+        return;
+    }
+    
+    // Simulate processing
+    document.querySelector('.pay-now-btn').innerHTML = '⏳ Processing...';
+    
+    setTimeout(() => {
+        closePayment();
+        alert('✅ PAYMENT SUCCESSFUL! 🎉\n\n' + selectedPayment + '\nAmount: ₹' + document.getElementById('paymentAmount').innerText + '\n\n✅ Premium features unlocked!\n(This is a DEMO)');
+        document.querySelector('.pay-now-btn').innerHTML = '<i class="fas fa-lock"></i> PAY NOW SECURELY';
+    }, 2000);
+}
+
+// Close on outside click or ESC
+document.addEventListener('click', function(e) {
+    if (e.target.id === 'paymentModal') {
+        closePayment();
+    }
+});
+
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        closePayment();
+    }
+});
+
+// SUPPORT FUNCTIONS
+function openContactForm() {
+    document.getElementById('contactModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+function closeContactForm() {
+    document.getElementById('contactModal').classList.remove('active');
+    document.body.style.overflow = 'auto';
+}
+function openPrivacyPolicy() {
+    document.getElementById('privacyModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+function closePrivacyPolicy() {
+    document.getElementById('privacyModal').classList.remove('active');
+    document.body.style.overflow = 'auto';
+}
+function openHelpCenter() {
+    alert('🛠️ Help Center coming soon!\nFull guides after app launch.');
+}
+
+function submitContact(event) {
+    event.preventDefault();
+    const name = document.getElementById('contactName').value;
+    console.log('Contact submitted:', {
+        name: name,
+        email: document.getElementById('contactEmail').value,
+        type: document.getElementById('contactType').value,
+        message: document.getElementById('contactMessage').value
+    });
+    
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('contactSuccess').style.display = 'block';
+    
+    setTimeout(() => {
+        document.getElementById('contactForm').style.display = 'block';
+        document.getElementById('contactSuccess').style.display = 'none';
+        document.getElementById('contactForm').reset();
+    }, 4000);
+}
+
+// Close modals on outside click
+document.addEventListener('click', function(e) {
+    if (e.target.id === 'contactModal') closeContactForm();
+    if (e.target.id === 'privacyModal') closePrivacyPolicy();
+});
+
+// QUICK LINKS FUNCTIONS
+// STROKE HOSPITALS - FIX
+
+
+
+
+function openStrokeChecklist() {
+    alert('📋 Stroke Checklist\n\n✅ Know your BP\n✅ Control diabetes\n✅ Quit smoking\n✅ Exercise 30min/day\n✅ Healthy Indian diet\n\nSave this for daily check!');
+}
+function openGoldenHour() {
+    alert('⏰ Golden Hour Guide\n\n🚨 0-4.5 hours = tPA window\n💡 Every minute = 1.9M neurons lost\n📞 CALL 108 immediately\n🩺 Note exact symptom time\n\nEvery second counts!');
+}
+
+// Hospital modal close
+document.addEventListener('click', function(e) {
+    if (e.target.id === 'hospitalModal') closeHospitals();
+});
+
+
+
+
+</script>
+
+
+
+</footer>
+
+</body>
+</html>

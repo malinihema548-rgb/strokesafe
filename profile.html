@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>👤 {{ username }} - StrokeSafe</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { 
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            min-height: 100vh; padding: 2rem;
+            color: #ffffff !important;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        
+        .glass-card {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(71, 85, 105, 0.6);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .stat-card {
+            background: rgba(51, 65, 85, 0.9);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            color: #ffffff !important;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .stat-card:hover {
+            border-color: #60a5fa;
+            transform: translateY(-5px);
+        }
+        
+        h1, h2, h3, h5 { color: #ffffff !important; }
+        .text-muted { color: #94a3b8 !important; }
+        
+        .btn-back {
+            background: linear-gradient(45deg, #60a5fa, #3b82f6);
+            border: none;
+            border-radius: 15px;
+            color: white !important;
+            padding: 1rem 2rem;
+            font-weight: 600;
+        }
+        
+        .risk-badge {
+            font-size: 1.5rem;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="text-center mb-5">
+            <h1 class="display-4 fw-bold mb-3">
+                <i class="fas fa-user-circle me-3" style="color: #60a5fa;"></i>
+                {{ username }}
+            </h1>
+            <p style="color: #94a3b8; font-size: 1.2rem;">Health Profile</p>
+            <a href="/dashboard" class="btn btn-back btn-lg">
+                <i class="fas fa-arrow-left me-2"></i>Dashboard
+            </a>
+        </div>
+
+        <!-- 3 SIMPLE STATS -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="stat-card h-100">
+                    <i class="fas fa-file-medical fa-3x mb-3" style="color: #60a5fa;"></i>
+                    <div class="h2 fw-bold mb-2">{{ total_reports }}</div>
+                    <h5>Total Reports</h5>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="stat-card h-100">
+                    <span class="badge {{ 'bg-danger' if avg_risk > 60 else 'bg-warning' if avg_risk > 40 else 'bg-success' }} risk-badge mb-3 d-block">
+                        {{ avg_risk }}%
+                    </span>
+                    <h5>Average Risk</h5>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="stat-card h-100">
+                    <i class="fas fa-bolt fa-3x mb-3" style="color: #10b981;"></i>
+                    <div class="h2 fw-bold mb-2">{{ latest_risk }}%</div>
+                    <h5>Latest Risk</h5>
+                </div>
+            </div>
+        </div>
+
+        <!-- SIMPLE RECENT REPORTS -->
+        <div class="glass-card p-4">
+            <h3 class="mb-4">
+                <i class="fas fa-list me-2" style="color: #60a5fa;"></i>
+                Recent Reports
+            </h3>
+            
+            {% if predictions %}
+                {% for pred in predictions[:3] %}
+                <div class="d-flex justify-content-between align-items-center p-3 mb-3" 
+                     style="background: rgba(51, 65, 85, 0.7); border-radius: 10px;">
+                    <div>
+                        <div class="fw-bold">{{ pred['date'] }}</div>
+                        <small>Age: {{ pred['age'] }} | BMI: {{ "%.1f"|format(pred['bmi']) }}</small>
+                    </div>
+                    <span class="badge {{ 'bg-danger' if pred['risk_percent'] > 60 else 'bg-warning' if pred['risk_percent'] > 40 else 'bg-success' }}">
+                        {{ pred['risk_percent'] }}%
+                    </span>
+                </div>
+                {% endfor %}
+                <a href="/reports" class="btn btn-outline-light">View All Reports</a>
+            {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-file-medical fa-3x text-muted mb-3"></i>
+                    <h5 style="color: #94a3b8;">No reports yet</h5>
+                    <a href="/predict" class="btn btn-primary mt-3">Create First Report</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

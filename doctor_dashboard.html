@@ -1,0 +1,310 @@
+<html>
+<head>
+    <title>🏆 StrokeSafe AI - Doctor Command Center v3.0</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Poppins', sans-serif; }
+        body { 
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); 
+            color: white; 
+            overflow-x: hidden;
+        }
+        .glass-card { 
+            background: rgba(255,255,255,0.15); 
+            backdrop-filter: blur(25px); 
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 20px; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            transition: all 0.4s ease;
+        }
+        .glass-card:hover { transform: translateY(-8px); }
+        
+        /* 🔥 HOSPITAL ICON RING */
+        .hospital-ring {
+            position: relative; width: 120px; height: 120px; margin: 0 auto;
+        }
+        .hospital-ring .ring-bg {
+            width: 120px; height: 120px; border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%; position: absolute; top: 0; left: 0;
+            animation: rotate 20s linear infinite;
+        }
+        .hospital-icon {
+            position: absolute; width: 32px; height: 32px; font-size: 20px;
+            color: rgba(255,255,255,0.8); transition: all 0.3s ease;
+        }
+        .hospital-icon:hover { color: white; transform: scale(1.3); }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        
+        .metric-glow { box-shadow: 0 0 30px rgba(255,255,255,0.4); }
+        .risk-high { border-left: 6px solid #ff4757 !important; background: rgba(255,71,87,0.2) !important; }
+        .risk-medium { border-left: 6px solid #ffa502 !important; background: rgba(255,165,2,0.2) !important; }
+        .risk-low { border-left: 6px solid #2ed573 !important; background: rgba(46,213,115,0.2) !important; }
+        
+        /* 🔥 RISK HEATMAP */
+        .heatmap-grid {
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; max-width: 400px;
+        }
+        .heatmap-cell {
+            aspect-ratio: 1; border-radius: 12px; cursor: pointer; 
+            transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+        .heatmap-cell.high { background: linear-gradient(135deg, #ff4757, #ff6b7a); box-shadow: 0 0 20px rgba(255,71,87,0.6); }
+        .heatmap-cell.medium { background: linear-gradient(135deg, #ffa502, #ffcb6b); box-shadow: 0 0 15px rgba(255,165,2,0.5); }
+        .heatmap-cell.low { background: linear-gradient(135deg, #2ed573, #7bed9f); box-shadow: 0 0 10px rgba(46,213,115,0.4); }
+        .heatmap-cell.empty { background: rgba(255,255,255,0.1); }
+        .heatmap-value { position: absolute; top: 4px; right: 4px; font-size: 10px; font-weight: 700; }
+        
+        .floating-badge {
+            position: fixed; top: 20px; right: 20px; z-index: 1000;
+            background: linear-gradient(45deg, #00d2d3, #00f2e6); border-radius: 50px; 
+            padding: 12px 24px; font-weight: 700; box-shadow: 0 10px 30px rgba(0,210,211,0.4);
+        }
+    </style>
+</head>
+<body>
+    <!-- 🔥 LIVE STATUS -->
+    <div class="floating-badge animate__animated animate__pulse animate__infinite">
+        <i class="fas fa-bolt me-2"></i>LIVE MONITORING
+    </div>
+
+    <!-- 🔥 COMMAND BAR WITH HOSPITAL ICON RING -->
+    <nav class="glass-card mb-5 mx-4 mt-4 p-4">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center">
+                        <!-- 🔥 HOSPITAL ICON RING -->
+                        <div class="hospital-ring me-4">
+                            <div class="ring-bg"></div>
+                            <!-- 8 Hospital Icons rotating -->
+                            <div class="hospital-icon" style="top: 8px; left: 44px;"><i class="fas fa-hospital"></i></div>
+                            <div class="hospital-icon" style="top: 20px; left: 20px;"><i class="fas fa-heartbeat"></i></div>
+                            <div class="hospital-icon" style="top: 44px; left: 8px;"><i class="fas fa-stethoscope"></i></div>
+                            <div class="hospital-icon" style="top: 68px; left: 20px;"><i class="fas fa-user-md"></i></div>
+                            <div class="hospital-icon" style="top: 80px; left: 44px;"><i class="fas fa-syringe"></i></div>
+                            <div class="hospital-icon" style="top: 68px; left: 68px;"><i class="fas fa-thermometer-half"></i></div>
+                            <div class="hospital-icon" style="top: 44px; left: 80px;"><i class="fas fa-pills"></i></div>
+                            <div class="hospital-icon" style="top: 20px; left: 68px;"><i class="fas fa-bandage"></i></div>
+                        </div>
+                        <div>
+                            <h1 class="mb-1 fw-800 fs-2 lh-1">StrokeSafe AI</h1>
+                            <small class="text-white-50">Hospital Command Center • Real-time</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <span class="fs-5 fw-bold text-white-50 me-4">
+                        <i class="fas fa-user-md me-2"></i>{{ doctor_name.replace('Dr. ', '') }}
+                    </span>
+                    <div class="btn-group" role="group">
+                        <a href="{{ url_for('doctor_all_patients') }}" class="btn btn-outline-light px-4">
+                            <i class="fas fa-list me-2"></i>All Patients
+                        </a>
+                        <a href="{{ url_for('logout') }}" class="btn btn-danger px-4">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid px-4">
+        <!-- 🔥 EXECUTIVE METRICS -->
+        <div class="row mb-5">
+            <div class="col-xl-3 col-lg-6 mb-4">
+                <div class="glass-card text-center p-5 h-100 metric-glow">
+                    <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                    <h1 class="display-4 fw-800">{{ total_patients }}</h1>
+                    <h6 class="text-white-50">TOTAL PATIENTS</h6>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-6 mb-4">
+                <div class="glass-card text-center p-5 h-100 risk-high metric-glow">
+                    <i class="fas fa-exclamation-triangle fa-3x text-danger mb-3"></i>
+                    <h1 class="display-4 fw-800 text-danger">{{ high_risk_patients }}</h1>
+                    <h6 class="text-white">🚨 HIGH RISK</h6>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-6 mb-4">
+                <div class="glass-card text-center p-5 h-100 risk-medium">
+                    <i class="fas fa-clock fa-3x text-warning mb-3"></i>
+                    <h1 class="display-4 fw-800 text-warning">{{ medium_risk_patients }}</h1>
+                    <h6 class="text-white">⚠️ MEDIUM RISK</h6>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-6 mb-4">
+                <div class="glass-card text-center p-5 h-100">
+                    <i class="fas fa-bolt fa-3x text-success mb-3"></i>
+                    <h1 class="display-4 fw-800 text-success">{{ new_today }}</h1>
+                    <h6 class="text-white-50">NEW TODAY</h6>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🔥 RISK HEATMAP (NEW WOW FEATURE!) -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="glass-card p-5">
+                    <h2 class="mb-4">
+                        <i class="fas fa-fire text-danger me-3"></i>Risk Heatmap • Live
+                    </h2>
+                    <div class="heatmap-grid mx-auto">
+                        {% for patient in patients[:25] %}
+                            {% set risk_pct = patient[4] %}
+                            {% if risk_pct > 60 %}
+                                <div class="heatmap-cell high" title="{{ patient[0].title() }}: {{ "%.0f"|format(risk_pct) }}%" data-bs-toggle="tooltip">
+                                    <div class="heatmap-value text-white">{{ "%.0f"|format(risk_pct) }}</div>
+                                </div>
+                            {% elif risk_pct > 40 %}
+                                <div class="heatmap-cell medium" title="{{ patient[0].title() }}: {{ "%.0f"|format(risk_pct) }}%" data-bs-toggle="tooltip">
+                                    <div class="heatmap-value text-dark">{{ "%.0f"|format(risk_pct) }}</div>
+                                </div>
+                            {% else %}
+                                <div class="heatmap-cell low" title="{{ patient[0].title() }}: {{ "%.0f"|format(risk_pct) }}%" data-bs-toggle="tooltip">
+                                    <div class="heatmap-value text-white">{{ "%.0f"|format(risk_pct) }}</div>
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                        <!-- Fill remaining cells -->
+                        {% for i in range(patients|length, 25) %}
+                            <div class="heatmap-cell empty"></div>
+                        {% endfor %}
+                    </div>
+                    <div class="text-center mt-4">
+                        <small class="text-white-50">Hover cells to see patient details • Red = Critical</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🔥 PRIORITY PATIENTS -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="glass-card p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h2 class="mb-0">
+                            {% if top_risk_patient %}
+                            <i class="fas fa-skull-crossbones text-danger me-2"></i>
+                            {{ top_risk_patient[0].title() }} ({{ "%.0f"|format(top_risk_patient[1]) }}%)
+                            {% else %}
+                            <i class="fas fa-fire text-danger me-2"></i>Priority Patients
+                            {% endif %}
+                        </h2>
+                        <a href="{{ url_for('doctor_all_patients') }}" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-th-list me-2"></i>View All
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🔥 PATIENT CARDS -->
+        <div class="row g-4">
+            {% for patient in patients %}
+            {% set risk_pct = patient[4] %}
+            {% set risk_class = 'risk-high' if risk_pct > 60 else 'risk-medium' if risk_pct > 40 else 'risk-low' %}
+            {% set phone_num = patient[11] %}
+            <div class="col-xl-4 col-lg-6 col-md-6">
+                <div class="glass-card patient-card h-100 {{ risk_class }} p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-4">
+                        <h5 class="fw-bold mb-0 text-white">{{ patient[0].title() }}</h5>
+                        <span class="badge px-3 py-2 fs-6 fw-bold {{ 'bg-danger text-white' if risk_pct>60 else 'bg-warning text-dark' if risk_pct>40 else 'bg-success text-white' }}">
+                            {{ "%.0f"|format(risk_pct) }}%
+                        </span>
+                    </div>
+                    <div class="row text-center mb-4">
+                        <div class="col-4 border-end">
+                            <small class="text-white-50">Age</small>
+                            <div class="fs-5 fw-bold text-white">{{ patient[1] }}</div>
+                        </div>
+                        <div class="col-4 border-end">
+                            <small class="text-white-50">BMI</small>
+                            <div class="fw-bold">{{ "%.1f"|format(patient[2]) }}</div>
+                        </div>
+                        <div class="col-4">
+                            <small class="text-white-50">Glucose</small>
+                            <div class="fw-bold">{{ patient[3] }}</div>
+                        </div>
+                    </div>
+                    <div class="mb-4 pb-3 border-bottom">
+                        <small class="text-white-50">
+                            <i class="fas fa-clock me-2"></i>
+                            {{ patient[6][:16] if patient[6] else 'Recent scan' }}
+                        </small>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <a href="/download-report/{{ patient[10] }}" class="btn btn-outline-light btn-sm">
+                            <i class="fas fa-file-pdf me-2"></i>PDF Report
+                        </a>
+                        <button class="btn btn-danger fw-bold py-3" onclick="ringCall('{{ phone_num }}', '{{ patient[0].title() }}')">
+                            <i class="fas fa-phone me-2"></i>🚨 EMERGENCY CALL
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="col-12 text-center py-8">
+                <i class="fas fa-heartbeat fa-5x text-white-50 mb-4"></i>
+                <h3 class="text-white-50">No patients yet</h3>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- 🔥 RINGING CALL MODAL -->
+    <div class="modal fade" id="callModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-card">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold" id="callPatientName">Calling...</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center p-5">
+                    <div id="ringingAnimation" class="mb-4">
+                        <i class="fas fa-phone fa-6x text-danger animate__ringing infinite"></i>
+                        <h3 class="text-danger mt-4 fw-bold">🔔 RINGING...</h3>
+                        <div class="bg-danger bg-opacity-25 rounded-pill p-4 mt-3 mx-auto" style="width: 300px;">
+                            <div id="callNumber" class="fs-4 fw-bold"></div>
+                        </div>
+                    </div>
+                    <button class="btn btn-danger btn-lg px-5 py-3 fw-bold shadow-lg" data-bs-dismiss="modal" onclick="endCall()">
+                        <i class="fas fa-phone-slash me-3"></i>END CALL
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let callAudio = null;
+        
+        function ringCall(phoneNumber, patientName) {
+            document.getElementById('callPatientName').textContent = `Calling ${patientName}...`;
+            const formattedNum = phoneNumber.toString().padStart(10,'0');
+            document.getElementById('callNumber').textContent = `+91 ${formattedNum.slice(0,3)} ${formattedNum.slice(3,6)} ${formattedNum.slice(6)}`;
+            
+            new bootstrap.Modal(document.getElementById('callModal')).show();
+            callAudio = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeScB');
+            callAudio.loop = true; callAudio.volume = 0.8; callAudio.play();
+            if(navigator.vibrate) navigator.vibrate([200,100,200]);
+        }
+        
+        function endCall() {
+            if(callAudio) { callAudio.pause(); callAudio = null; }
+            if(navigator.vibrate) navigator.vibrate(0);
+        }
+        
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+        
+        setTimeout(() => location.reload(), 120000);
+    </script>
+</body>
+</html>

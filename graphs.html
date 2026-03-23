@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>📊 Your Real Predictions - StrokeSafe AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { 
+            background: linear-gradient(135deg, #0f0f23 0%, #000 100%); 
+            color: white; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+        }
+        .glass-card { 
+            background: rgba(15,25,40,0.95); 
+            border-radius: 20px; 
+            padding: 30px; 
+            border: 1px solid rgba(100,150,255,0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            margin: 20px 0;
+        }
+        canvas { 
+            background: rgba(20,30,50,0.9) !important; 
+            border-radius: 15px !important;
+            border: 1px solid rgba(100,150,255,0.3) !important;
+            max-height: 500px !important;
+        }
+        .badge-big {
+            font-size: 2.5rem; 
+            padding: 20px 40px; 
+            border-radius: 25px; 
+            font-weight: bold;
+            border: 3px solid;
+            display: inline-block;
+            margin: 20px 0;
+        }
+        .risk-up { background: rgba(255,70,80,0.2); border-color: #ff4757; color: #ff4757; }
+        .risk-down { background: rgba(50,200,100,0.2); border-color: #2ed573; color: #2ed573; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="text-center mb-5">
+            <a href="/patient-dashboard" class="btn btn-outline-light btn-lg px-5 py-3 mb-4">
+                <i class="fas fa-arrow-left me-2"></i>Dashboard
+            </a>
+            <h1 style="color: #64b5ff; font-size: 3rem;">
+                <i class="fas fa-chart-line me-3"></i>Your Predictions
+            </h1>
+        </div>
+
+        <!-- CHART SECTION -->
+        <div class="glass-card">
+            <div class="row mb-4">
+                <div class="col-md-8">
+                    <h3 style="color: white;">
+                        <i class="fas fa-history me-2" style="color: #64b5ff;"></i>
+                        {{ predictions_count|default(0) }} Predictions
+                    </h3>
+                </div>
+                <div class="col-md-4 text-end">
+                    <div class="badge-big {{ 'risk-up' if (change_percent|default(0)) > 0 else 'risk-down' if (change_percent|default(0)) < 0 else '' }}">
+
+                        {% if predictions_count > 1 %}
+                            {% if change_percent > 0 %}
+                                ↑ {{ change_percent|round(1) }}%
+                            {% elif change_percent < 0 %}
+                                ↓ {{ change_percent|abs|round(1) }}%
+                            {% else %}
+                                Stable
+                            {% endif %}
+                        {% else %}
+                            First Prediction
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <canvas id="riskChart" height="400"></canvas>
+        </div>
+
+        <!-- LEGEND -->
+        <div class="glass-card">
+            <h5 style="color: #64b5ff;">
+                <i class="fas fa-info-circle me-2"></i>Legend
+            </h5>
+            <div class="row text-center">
+                <div class="col-md-3 mb-3">
+                    <div style="width: 20px; height: 20px; background: #ff4757; border-radius: 50%; display: inline-block; margin-right: 10px;"></div>
+                    <strong>RED:</strong> High Risk (>60%)
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div style="width: 20px; height: 20px; background: #ffa502; border-radius: 50%; display: inline-block; margin-right: 10px;"></div>
+                    <strong>YELLOW:</strong> Medium (40-60%)
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div style="width: 20px; height: 20px; background: #2ed573; border-radius: 50%; display: inline-block; margin-right: 10px;"></div>
+                    <strong>GREEN:</strong> Low Risk (<40%)
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div style="width: 20px; height: 20px; background: linear-gradient(90deg, #64b5ff, #2196f3); border-radius: 50%; display: inline-block; margin-right: 10px;"></div>
+                    <strong>BLUE LINE:</strong> Your trend
+                </div>
+            </div>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="text-center mt-5">
+            <a href="/predict-stroke" class="btn btn-primary btn-lg px-5 py-3 me-3">
+                <i class="fas fa-redo me-2"></i>New Prediction
+            </a>
+            <a href="/download-report" class="btn btn-outline-light btn-lg px-5 py-3">
+                <i class="fas fa-file-pdf me-2"></i>Report
+            </a>
+        </div>
+    </div>
+
+    <!-- EMBED Chart.js DIRECTLY (No CDN issues) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('Data:', {{ graph_data|tojson|safe }});
+        
+        const ctx = document.getElementById('riskChart').getContext('2d');
+        const data = {{ graph_data|tojson|safe }};
+        
+        if (!data || !data.labels || data.labels.length === 0) {
+            ctx.canvas.parentNode.innerHTML = '<div style="text-align:center;padding:50px;"><i class="fas fa-chart-line fa-4x" style="color:#666;"></i><h3 style="color:#666;margin-top:20px;">No predictions yet</h3></div>';
+            return;
+        }
+        
+        // Color points by risk
+        const pointColors = data.risk_scores.map(score => {
+            if (score > 60) return '#ff4757';
+            if (score > 40) return '#ffa502';
+            return '#2ed573';
+        });
+        
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: data.labels,
+                datasets: [{
+                    label: 'Risk %',
+                    data: data.risk_scores,
+                    borderColor: '#64b5ff',
+                    backgroundColor: 'rgba(100,181,255,0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: pointColors,
+                    pointBorderColor: '#ffffff',
+                    pointBorderWidth: 2,
+                    pointRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: { color: 'white', font: { size: 14 } }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: { color: '#b0b3b8', callback: v => v + '%' },
+                        grid: { color: 'rgba(100,150,255,0.1)' }
+                    },
+                    x: { ticks: { color: '#b0b3b8' }, grid: { color: 'rgba(100,150,255,0.1)' } }
+                }
+            }
+        });
+    });
+    </script>
+</body>
+</html>
+
